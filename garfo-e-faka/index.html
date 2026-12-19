@@ -134,16 +134,27 @@ section.sec{padding:clamp(72px,10vw,130px) var(--pad)}
 .nota p{margin-top:8px;font-size:15px;line-height:1.45;color:var(--dim)}
 .beber p{margin-top:14px;font:400 clamp(22px,2.4vw,29px)/1.2 "Caveat Brush",cursive;max-width:30em}
 
-/* a casa */
-.casa{display:grid;grid-template-columns:5fr 6fr;gap:clamp(36px,6vw,90px);align-items:start}
-.casa p{margin-top:20px;color:var(--dim);max-width:52ch}
+/* a casa: as fotos do espaço em grande */
+#casa{padding-bottom:clamp(72px,10vw,130px)}
+.foto{display:block;padding:0;cursor:zoom-in;overflow:hidden}
+.foto img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.foto:hover img{transform:scale(1.03)}
+.foto.topo{width:100%;height:min(78vh,56vw);min-height:300px}
+.foto.topo img{object-position:50% 28%}
+.casa{display:grid;grid-template-columns:5fr 6fr;gap:clamp(30px,6vw,90px);align-items:start;padding:clamp(54px,7vw,96px) var(--pad) clamp(48px,6vw,80px);max-width:calc(1180px + 2*var(--pad))}
+.casa h2.cap{font-size:clamp(34px,5.4vw,68px);line-height:1;letter-spacing:-.01em;margin-top:18px}
+.casa p{color:var(--dim);max-width:54ch}
+.casa p + p{margin-top:20px}
 .casa p b{color:var(--chalk)}
 .casa .quote{margin-top:34px;padding-left:20px;border-left:3px solid var(--red);font-size:clamp(27px,3vw,36px);line-height:1.12;color:var(--chalk)}
-.fotos{position:relative;padding:0 0 18% 0}
-.fotos img{height:auto;box-shadow:0 18px 40px rgba(0,0,0,.55)}
-.fotos .big{width:88%;margin-left:12%;aspect-ratio:4/3;object-fit:cover;transform:rotate(1.4deg)}
-.fotos .sm{position:absolute;left:0;bottom:0;width:50%;aspect-ratio:4/3;object-fit:cover;transform:rotate(-3deg);border:6px solid var(--chalk)}
-.fotos .sm2{left:auto;right:-3%;bottom:6%;width:40%;transform:rotate(2.5deg)}
+.galeria{display:grid;grid-template-columns:7fr 5fr 6fr;gap:clamp(10px,1.4vw,20px);padding:0 clamp(10px,1.4vw,20px);align-items:start}
+.galeria .foto{aspect-ratio:4/3}
+.galeria .foto:nth-child(2){aspect-ratio:3/4;margin-top:clamp(20px,5vw,70px)}
+.galeria .foto:nth-child(3){margin-top:clamp(-40px,-3vw,-10px)}
+#lupa{position:fixed;inset:0;z-index:40;background:rgba(10,8,5,.96);display:flex;align-items:center;justify-content:center;padding:20px;cursor:zoom-out}
+#lupa[hidden]{display:none}
+#lupa img{max-width:100%;max-height:100%;object-fit:contain}
+#lupa button{position:absolute;top:18px;right:20px;font:400 28px/1 "Caveat Brush",cursive;color:var(--chalk)}
 
 /* encomendar */
 #encomendar{background:var(--red);color:#fff;padding:clamp(54px,7vw,90px) var(--pad)}
@@ -279,6 +290,11 @@ footer a:hover{color:var(--chalk)}
   .giz .casa-b h4{font-size:38px}
   .grupo h3 span{display:block;margin:8px 0 0}
   .casa{grid-template-columns:1fr}
+  .foto.topo{height:64vw}
+  .galeria{grid-template-columns:1fr 1fr}
+  .galeria .foto:nth-child(1){grid-column:1 / 3}
+  .galeria .foto:nth-child(2){margin-top:0}
+  .galeria .foto:nth-child(3){margin-top:0;aspect-ratio:3/4}
   .roteiro{grid-template-columns:1fr;gap:26px}
   .mapa{max-width:330px}
   .paragem p{min-height:6em}
@@ -418,23 +434,27 @@ footer a:hover{color:var(--chalk)}
 </section>
 
 <!-- ============ A CASA ============ -->
-<section class="sec" id="casa">
+<section id="casa">
+  <button class="foto topo" data-foto><img src="img/balcao.jpg" alt="O balcão da hamburgueria, com parede de pedra e teto em ripas de madeira" loading="lazy" width="1200" height="900"></button>
   <div class="wrap casa">
     <div>
       <div class="eb">A casa · desde 2015</div>
       <h2 class="cap">A família<br>Garfo &amp; Faka.</h2>
+      <div class="quote brush">As pessoas que gostam de comer são sempre as melhores pessoas.</div>
+    </div>
+    <div>
       <p>A família GARFO &amp; FAKA nasceu em 2015. Instalou-se em Azeitão com uma missão clara: <b>servir os melhores hambúrgueres da região!</b></p>
       <p>O conhecimento que um dos membros da nossa equipa adquiriu ao longo de anos de experiência e trabalho no mercado das carnes, faz com que sejamos exigentes com a qualidade dos produtos que servimos aos nossos clientes.</p>
       <p>Os nossos hambúrgueres são feitos com 100% de carne de novilho. No Garfo &amp; Faka o processo é verdadeiramente artesanal, utilizamos produtos frescos de excelente qualidade para garantir um bom resultado.</p>
-      <div class="quote brush">As pessoas que gostam de comer são sempre as melhores pessoas.</div>
-    </div>
-    <div class="fotos">
-      <img class="big" src="img/balcao.jpg" alt="O balcão da hamburgueria, com parede de pedra e teto em ripas de madeira" loading="lazy" width="1200" height="900">
-      <img class="sm" src="img/sala-quadros.jpg" alt="Sala com mesas de madeira e quadros de ardósia desenhados a giz" loading="lazy" width="1200" height="900">
-      <img class="sm sm2" src="img/sala-pedra.jpg" alt="Sala com paredes de pedra e mesas postas" loading="lazy" width="1200" height="900">
     </div>
   </div>
+  <div class="galeria">
+    <button class="foto" data-foto><img src="img/sala-quadros.jpg" alt="Sala com mesas de madeira e quadros de ardósia desenhados a giz" loading="lazy" width="1200" height="900"></button>
+    <button class="foto" data-foto><img src="img/sala-pedra.jpg" alt="Sala com paredes de pedra e mesas postas" loading="lazy" width="1200" height="900"></button>
+    <button class="foto" data-foto><img src="img/sala.jpg" alt="Sala da hamburgueria com o logótipo na parede" loading="lazy" width="1200" height="900"></button>
+  </div>
 </section>
+<div id="lupa" hidden><img alt=""><button aria-label="Fechar">Fechar ×</button></div>
 
 <!-- ============ ENCOMENDAR ============ -->
 <section id="encomendar">
@@ -903,6 +923,17 @@ document.querySelectorAll(".nota").forEach(n => {
   $("pg-prev").addEventListener("click", () => escolher(atual - 1));
   $("pg-next").addEventListener("click", () => escolher(atual + 1));
   escolher(Math.max(0, paragens.findIndex(p => p.nome === "Beja")));
+})();
+
+/* ---------- fotos do espaço: abrir em grande ---------- */
+(() => {
+  const lupa = $("lupa"), big = lupa.querySelector("img");
+  const fechar = () => { lupa.hidden = true; };
+  document.querySelectorAll("[data-foto]").forEach(b => b.addEventListener("click", () => {
+    const i = b.querySelector("img"); big.src = i.src; big.alt = i.alt; lupa.hidden = false;
+  }));
+  lupa.addEventListener("click", fechar);
+  document.addEventListener("keydown", e => { if (e.key === "Escape") fechar(); });
 })();
 
 /* ---------- aberto agora (hora de Lisboa) ---------- */
