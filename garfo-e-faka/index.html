@@ -286,6 +286,8 @@ section.sec{padding:clamp(72px,10vw,130px) var(--pad)}
 #pd-l li{display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:6px 16px;padding:14px 0;border-bottom:1px dashed var(--line)}
 #pd-l li b{display:block;font-weight:400;font-size:27px;line-height:1}
 #pd-l small{display:block;margin-top:5px;font-size:13.5px;color:var(--dim)}
+#pd-l .tira{display:inline-block;margin-top:8px;font:400 19px/1 "Caveat Brush",cursive;color:var(--dim);border-bottom:1px solid var(--red)}
+#pd-l .tira:hover{color:var(--chalk)}
 #pd-l .q{display:flex;align-items:center;gap:4px;font:700 14px/1 "Montserrat",Arial,sans-serif}
 #pd-l .q button{width:34px;height:34px;border:1.5px solid var(--line);font-size:18px;line-height:1}
 #pd-l .q button:hover{border-color:var(--chalk)}
@@ -307,7 +309,7 @@ section.sec{padding:clamp(72px,10vw,130px) var(--pad)}
 .pd-cx .btn{justify-content:center;height:54px}
 .pd-cx .btn[aria-disabled=true]{opacity:.35;pointer-events:none}
 .pd-n{font-size:14px;line-height:1.45;color:var(--dim)}
-#pd-limpa{align-self:flex-start;font:400 20px/1 "Caveat Brush",cursive;color:var(--dim);border-bottom:1px solid var(--line)}
+#pd-limpa{align-self:flex-end;margin-top:-6px;font:400 20px/1 "Caveat Brush",cursive;color:var(--dim);border-bottom:1px solid var(--line)}
 #pd-limpa:hover{color:var(--chalk)}
 
 /* instagram */
@@ -463,6 +465,7 @@ footer a:hover{color:var(--chalk)}
   <div class="pd-cx">
     <header><h2 class="brush" id="pd-t" data-en="Your order">O seu pedido</h2><button id="pd-x" data-en="close ×">fechar ×</button></header>
     <ul id="pd-l"></ul>
+    <button id="pd-limpa" data-en="remove everything ×">retirar tudo ×</button>
     <p class="pd-tot"><span>Total</span><b class="brush" id="pd-s"></b></p>
     <div class="pd-modo"><button data-modo="Take-Away" class="on">Take-Away</button><button data-modo="Home Delivery">Home Delivery</button></div>
     <label class="campo"><span data-en="Name">Nome</span><input id="pd-nome" autocomplete="name"></label>
@@ -471,7 +474,6 @@ footer a:hover{color:var(--chalk)}
     <p class="aberto" data-aberto></p>
     <a class="btn red" id="pd-go" target="_blank" rel="noopener" data-en="Send by WhatsApp">Enviar por WhatsApp</a>
     <p class="pd-n" data-en="The total is indicative. The restaurant confirms your order and the time by WhatsApp.">O total é indicativo. O restaurante confirma o pedido e a hora pelo WhatsApp.</p>
-    <button id="pd-limpa" data-en="empty order">esvaziar pedido</button>
   </div>
 </div>
 
@@ -1122,7 +1124,9 @@ function pintaCart() {
     const d = document.createElement("div"), b = document.createElement("b"), sm = document.createElement("small");
     b.className = "brush"; b.textContent = c.nome;
     sm.textContent = [c.tipo ? t(c.tipo, TIPO_EN[c.tipo] || c.tipo) : "", c.lado ? t("com " + c.lado, "with " + LADO_EN[c.lado]) : ""].filter(Boolean).join(" · ");
-    d.append(b, sm);
+    const tira = document.createElement("button"); tira.type = "button"; tira.className = "tira"; tira.textContent = t("retirar ×", "remove ×");
+    tira.setAttribute("aria-label", t("Retirar ", "Remove ") + c.nome); tira.addEventListener("click", () => { cart.splice(i, 1); pintaCart(); });
+    d.append(b, sm, tira);
     const q = document.createElement("div"); q.className = "q";
     const mk = (s, lab, f) => { const x = document.createElement("button"); x.type = "button"; x.textContent = s; x.setAttribute("aria-label", lab + " " + c.nome); x.addEventListener("click", f); return x; };
     const qn = document.createElement("span"); qn.textContent = c.q;
