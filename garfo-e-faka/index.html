@@ -55,11 +55,12 @@ img{display:block;max-width:100%}
 #tog{display:none;width:28px;height:18px;flex-direction:column;justify-content:space-between;margin-left:auto}
 #tog i{display:block;height:2px;background:var(--chalk)}
 
-/* botão fixo de WhatsApp */
-#wa{position:fixed;z-index:21;right:0;bottom:22px;display:flex;align-items:center;gap:10px;height:52px;padding:0 18px 0 16px;background:var(--red);color:#fff;font:700 12px/1 "Montserrat",Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase}
-#wa svg{width:24px;height:24px;fill:#fff}
-#wa:hover{background:var(--chalk);color:var(--bg)}
-#wa:hover svg{fill:var(--bg)}
+/* botão fixo de WhatsApp: canto inferior direito */
+#wa{position:fixed;z-index:21;right:18px;bottom:18px;display:flex;align-items:stretch;height:58px;color:#fff;font:700 12px/1.25 "Montserrat",Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+#wa i{display:flex;align-items:center;justify-content:center;width:58px;background:#25D366}
+#wa svg{width:32px;height:32px;fill:#fff}
+#wa span{display:flex;align-items:center;padding:0 18px;background:#0b0a07;border:1px solid var(--line);border-left:0}
+#wa:hover span{background:var(--chalk);color:var(--bg)}
 
 /* ---------- hero: o filme ---------- */
 #hero{position:relative;height:100vh;height:100svh;min-height:540px;overflow:hidden;background:var(--bg)}
@@ -98,42 +99,48 @@ section.sec{padding:clamp(72px,10vw,130px) var(--pad)}
 .sec h2.cap{font-size:clamp(34px,5.4vw,68px);line-height:1;letter-spacing:-.01em;margin-top:18px}
 .sec .lead{margin-top:14px;font-size:clamp(26px,3.2vw,38px);line-height:1.1;color:var(--chalk)}
 
-/* menu em ardósia */
-#menu{background:var(--slate);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.mhead{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:20px 40px}
-.cat{margin-top:clamp(48px,6vw,76px)}
-.cat-t{display:flex;align-items:baseline;gap:18px;padding-bottom:14px;border-bottom:2px solid var(--chalk)}
-.cat-t h3{font-size:clamp(20px,2.4vw,28px);letter-spacing:.08em}
-.cat-t span{font:700 12px/1 "Montserrat",Arial,sans-serif;letter-spacing:.2em;color:var(--red)}
-.note{margin-top:16px;font-size:15.5px;color:var(--dim)}
-.note b{color:var(--chalk);font-weight:700}
-.items{list-style:none;display:grid;grid-template-columns:1fr 1fr;column-gap:clamp(36px,6vw,84px)}
-.items li{padding:22px 0;border-bottom:1px solid var(--line)}
-.it-h{display:flex;align-items:baseline;gap:10px}
-.it-h b{font:800 17px/1.2 "Montserrat",Arial,sans-serif;letter-spacing:.06em;text-transform:uppercase}
-.it-h .veg{font:700 10.5px/1 "Montserrat",Arial,sans-serif;font-style:normal;letter-spacing:.16em;text-transform:uppercase;color:var(--red);border:1.5px solid var(--red);padding:4px 6px;transform:translateY(-2px)}
-.it-h i{flex:1;min-width:18px;border-bottom:2px dotted rgba(244,241,234,.34);transform:translateY(-4px)}
-.it-h span{font:800 17px/1.2 "Montserrat",Arial,sans-serif;white-space:nowrap}
-.items p{margin-top:8px;font-size:15.5px;line-height:1.5;color:var(--dim);max-width:46ch}
-.extra{margin-top:28px;display:grid;grid-template-columns:1fr 1fr;gap:0;border:2px solid var(--chalk)}
-.extra > div{padding:24px 26px}
-.extra > div + div{border-left:2px solid var(--chalk)}
-.extra .it-h b,.extra .it-h span{font-size:18px}
-.extra p{margin-top:8px;font-size:15.5px;line-height:1.5;color:var(--dim)}
-.drinks{margin-top:clamp(40px,5vw,60px);padding-top:26px;border-top:2px solid var(--chalk);display:flex;flex-wrap:wrap;gap:16px 40px;align-items:center;justify-content:space-between}
-.drinks p{max-width:62ch;color:var(--dim)}
-.drinks b{letter-spacing:.08em;color:var(--chalk)}
+/* menu: quadro de giz, como os das paredes da casa */
+#menu{background:var(--slate);border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+  background-image:radial-gradient(ellipse at 18% 8%,rgba(244,241,234,.055),transparent 46%),radial-gradient(ellipse at 86% 70%,rgba(244,241,234,.04),transparent 50%)}
+.quadro-top{display:grid;grid-template-columns:auto 1fr;align-items:end;gap:clamp(24px,6vw,90px)}
+.quadro-top h2{position:relative;font-size:clamp(84px,13vw,190px);line-height:.8;transform:rotate(-3deg);transform-origin:0 100%}
+.scr{position:absolute;left:-2%;bottom:-.16em;width:104%;height:.16em;fill:none;stroke:var(--red);stroke-width:5;stroke-linecap:round;filter:url(#giz);overflow:visible}
+.quadro-top p{font-size:clamp(22px,2.5vw,32px);line-height:1.15;max-width:22em;justify-self:end;padding-bottom:.3em}
+.grupo{margin-top:clamp(56px,7vw,96px)}
+.grupo h3{font-size:14px;letter-spacing:.34em;color:var(--red)}
+.grupo h3 span{color:var(--dim);letter-spacing:.2em;font-weight:600;margin-left:14px;white-space:nowrap}
+.giz{list-style:none;margin-top:10px;columns:3;column-gap:clamp(32px,4.5vw,70px)}
+.giz li{break-inside:avoid;padding:20px 0 6px}
+.giz li:nth-child(3n+1){transform:rotate(-.5deg)}
+.giz li:nth-child(4n+3){transform:rotate(.6deg)}
+.giz h4{display:flex;align-items:baseline;justify-content:space-between;gap:14px;font:400 34px/1 "Caveat Brush",cursive}
+.giz h4 b{font-weight:400;font-size:27px;color:var(--red);white-space:nowrap}
+.giz p{margin-top:7px;font-size:15px;line-height:1.45;color:var(--dim)}
+.giz p::first-letter{text-transform:uppercase}
+.giz em{font:700 10.5px/1 "Montserrat",Arial,sans-serif;font-style:normal;letter-spacing:.16em;text-transform:uppercase;color:var(--red);display:block;margin-bottom:5px}
+.giz .casa-b h4{font-size:46px}
+.giz .casa-b h4 b{font-size:32px}
+.aviso{margin-top:34px;font-size:clamp(22px,2.4vw,29px);line-height:1.15;max-width:26em;transform:rotate(-1deg)}
+.notas{margin-top:30px;display:flex;flex-wrap:wrap;gap:26px 34px}
+.nota{position:relative;flex:1 1 300px;max-width:440px;padding:20px 24px 22px}
+.nota::before{content:"";position:absolute;inset:0;border:2.5px solid var(--chalk);filter:url(#giz);pointer-events:none}
+.nota:first-child{transform:rotate(-1.2deg)}
+.nota + .nota{transform:rotate(.9deg)}
+.nota h4{display:flex;align-items:baseline;justify-content:space-between;gap:14px;font:400 32px/1 "Caveat Brush",cursive}
+.nota h4 b{font-weight:400;font-size:27px;color:var(--red);white-space:nowrap}
+.nota p{margin-top:8px;font-size:15px;line-height:1.45;color:var(--dim)}
+.beber p{margin-top:14px;font:400 clamp(22px,2.4vw,29px)/1.2 "Caveat Brush",cursive;max-width:30em}
 
 /* a casa */
 .casa{display:grid;grid-template-columns:5fr 6fr;gap:clamp(36px,6vw,90px);align-items:start}
 .casa p{margin-top:20px;color:var(--dim);max-width:52ch}
 .casa p b{color:var(--chalk)}
 .casa .quote{margin-top:34px;padding-left:20px;border-left:3px solid var(--red);font-size:clamp(27px,3vw,36px);line-height:1.12;color:var(--chalk)}
-.fotos{display:grid;grid-template-columns:3fr 2fr;gap:10px}
-.fotos img{width:100%;height:100%;object-fit:cover}
-.fotos .big{grid-column:1 / 3;aspect-ratio:16/9}
-.fotos .sm{aspect-ratio:4/3}
-.fotos .sm2{aspect-ratio:auto}
+.fotos{position:relative;padding:0 0 18% 0}
+.fotos img{height:auto;box-shadow:0 18px 40px rgba(0,0,0,.55)}
+.fotos .big{width:88%;margin-left:12%;aspect-ratio:4/3;object-fit:cover;transform:rotate(1.4deg)}
+.fotos .sm{position:absolute;left:0;bottom:0;width:50%;aspect-ratio:4/3;object-fit:cover;transform:rotate(-3deg);border:6px solid var(--chalk)}
+.fotos .sm2{left:auto;right:-3%;bottom:6%;width:40%;transform:rotate(2.5deg)}
 
 /* encomendar */
 #encomendar{background:var(--red);color:#fff;padding:clamp(54px,7vw,90px) var(--pad)}
@@ -142,8 +149,10 @@ section.sec{padding:clamp(72px,10vw,130px) var(--pad)}
 #encomendar p{margin-top:14px;font-size:18px;max-width:46ch}
 #encomendar .acts{display:flex;flex-wrap:wrap;gap:14px}
 #encomendar .btn{border-color:#fff;color:#fff;height:56px}
-#encomendar .apps{flex-basis:100%;display:flex;flex-wrap:wrap;align-items:center;gap:14px;font:700 12px/1 "Montserrat",Arial,sans-serif;letter-spacing:.2em;text-transform:uppercase}
-#encomendar .apps .btn{height:46px}
+#encomendar .apps{flex-basis:100%;display:flex;flex-wrap:wrap;align-items:center;gap:16px;margin-top:10px;font:700 12px/1.3 "Montserrat",Arial,sans-serif;letter-spacing:.2em;text-transform:uppercase}
+#encomendar .apps span{flex-basis:100%}
+#encomendar .apps img{width:132px;height:auto;transition:transform .18s}
+#encomendar .apps a:hover img{transform:translateY(-4px)}
 #encomendar .btn:hover{background:#fff;color:var(--red)}
 #encomendar .btn.inv{background:#110E09;border-color:#110E09}
 #encomendar .btn.inv:hover{background:#fff;border-color:#fff;color:#110E09}
@@ -173,15 +182,14 @@ footer a:hover{color:var(--chalk)}
   body{font-size:16px}
   #nav{height:64px;gap:14px}
   #nav .logo img{height:44px}
-  .cat-t{flex-wrap:wrap;gap:8px 18px}
-  .cat-t span{white-space:nowrap}
   #tog{display:flex}
   #nav > .btn{display:none}
   #nav .links{position:absolute;top:64px;left:0;right:0;margin:0;display:none;flex-direction:column;gap:0;background:rgba(17,14,9,.98);border-bottom:1px solid var(--line);padding:6px var(--pad) 16px}
   #nav.open{background:rgba(17,14,9,.98)}
   #nav.open .links{display:flex}
   #nav .links a{padding:16px 0;border-bottom:1px solid var(--line);font-size:13px}
-  #wa{bottom:14px;height:48px;padding:0 14px}
+  #wa{right:14px;bottom:14px;height:56px}
+  #wa i{width:56px}
   #wa span{display:none}
 
   #s1a{left:22px;right:22px;top:86px}
@@ -201,9 +209,12 @@ footer a:hover{color:var(--chalk)}
   #again span{display:none}
   #down{display:none}
 
-  .items{grid-template-columns:1fr}
-  .extra{grid-template-columns:1fr}
-  .extra > div + div{border-left:0;border-top:2px solid var(--chalk)}
+  .quadro-top{grid-template-columns:1fr;gap:34px}
+  .quadro-top p{justify-self:start}
+  .giz{columns:1}
+  .giz h4{font-size:31px}
+  .giz .casa-b h4{font-size:38px}
+  .grupo h3 span{display:block;margin:8px 0 0}
   .casa{grid-template-columns:1fr}
   .cgrid{grid-template-columns:1fr}
   .cgrid > div{padding:26px 0 18px}
@@ -211,6 +222,7 @@ footer a:hover{color:var(--chalk)}
   footer{padding-bottom:86px}
 }
 @media (min-width:821px){ #s1b .cta{display:none} }
+@media (min-width:821px) and (max-width:1100px){ .giz{columns:2} }
 @media (prefers-reduced-motion:reduce){ html{scroll-behavior:auto} }
 </style>
 </head>
@@ -227,9 +239,9 @@ footer a:hover{color:var(--chalk)}
   <button id="tog" aria-label="Abrir menu de navegação" aria-expanded="false"><i></i><i></i><i></i></button>
 </nav>
 
-<a id="wa" href="https://wa.me/351932271760?text=Ol%C3%A1!%20Gostaria%20de%20fazer%20uma%20encomenda." target="_blank" rel="noopener" aria-label="Enviar mensagem por WhatsApp">
-  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm-3.2 5.7c.2 0 .4 0 .6.5l.8 1.9v.5l-.3.4-.4.5c-.1.1-.2.3-.1.5.1.3.6 1.1 1.400 1.800.900.900 1.700 1.200 2 1.300.2.1.4.1.5-.1l.8-1c.2-.2.4-.2.6-.1l1.700.8.4.3c.1.1.1.6-.1 1.200-.3.6-1.300 1.100-1.800 1.200-.5 0-1 .2-3.200-.7-2.700-1.100-4.400-3.800-4.500-4-.2-.2-1.100-1.400-1.100-2.700s.6-1.900.9-2.200c.2-.2.5-.3.7-.3z"/></svg>
-  <span>WhatsApp</span>
+<a id="wa" href="https://wa.me/351932271760?text=Ol%C3%A1!%20Gostaria%20de%20fazer%20uma%20encomenda." target="_blank" rel="noopener" aria-label="Encomendar por WhatsApp">
+  <i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm-3.2 5.7c.2 0 .4 0 .6.5l.8 1.9v.5l-.3.4-.4.5c-.1.1-.2.3-.1.5.1.3.6 1.1 1.400 1.800.900.900 1.700 1.200 2 1.300.2.1.4.1.5-.1l.8-1c.2-.2.4-.2.6-.1l1.700.8.4.3c.1.1.1.6-.1 1.200-.3.6-1.300 1.100-1.800 1.200-.5 0-1 .2-3.200-.7-2.700-1.100-4.400-3.800-4.500-4-.2-.2-1.100-1.400-1.100-2.700s.6-1.900.9-2.200c.2-.2.5-.3.7-.3z"/></svg></i>
+  <span>Encomendar<br>por WhatsApp</span>
 </a>
 
 <main>
@@ -271,59 +283,51 @@ footer a:hover{color:var(--chalk)}
   </div>
 </section>
 
-<!-- ============ MENU ============ -->
+<!-- ============ MENU: quadro de giz ============ -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="giz" x="-5%" y="-30%" width="110%" height="160%"><feTurbulence type="fractalNoise" baseFrequency=".035 .9" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="5"/></filter></svg>
 <section class="sec" id="menu">
   <div class="wrap">
-    <div class="mhead">
-      <div>
-        <div class="eb">Menu</div>
-        <h2 class="cap">Hambúrgueres<br>com nome de terra.</h2>
-      </div>
-      <div class="lead brush">Uma viagem gastronómica<br>por belas terras alentejanas.</div>
+    <div class="quadro-top">
+      <h2 class="brush">Menu<svg class="scr" viewBox="0 0 300 14" preserveAspectRatio="none" aria-hidden="true"><path d="M2 8c40-6 70 4 110-1s60-5 95 0 60 3 91-2"/></svg></h2>
+      <p class="brush">Pegue no Garfo &amp; Faka, prepare os seus sentidos, vai começar a sua viagem gastronómica por belas terras alentejanas!</p>
     </div>
 
-    <div class="cat">
-      <div class="cat-t"><h3 class="cap">Hambúrgueres</h3><span>160 g · 100% novilho</span></div>
-      <p class="note">Todos os hambúrgueres são acompanhados de <b>molho especial</b>, batata frita ou salada.</p>
-      <ul class="items">
-        <li><div class="it-h"><b>Garfo &amp; Faka</b><i></i><span>14,60 €</span></div><p>Hambúrguer com 160gr de carne de novilho, ovo estrelado, bacon, cebola, pickles, queijo brie, queijo mozarela, salada ibéria e molho especial</p></li>
-        <li><div class="it-h"><b>Vendas Novas</b><i></i><span>13,00 €</span></div><p>Hambúrguer com 160gr de carne de novilho, cebola, queijo cheddar, azeitonas, molho cervejeira e molho especial</p></li>
-        <li><div class="it-h"><b>Beja</b><i></i><span>14,00 €</span></div><p>Hambúrguer com 160gr de carne de novilho, cogumelos, linguiça, queijo cheddar, cebola, salada ibéria, tomate e molho especial</p></li>
-        <li><div class="it-h"><b>Évora</b><i></i><span>13,20 €</span></div><p>Hambúrguer com 160gr de carne de novilho, queijo mozarela, queijo de cabra fresco, tomate cherry, cebola, doce de abóbora e molho especial</p></li>
-        <li><div class="it-h"><b>Estremoz</b><i></i><span>16,70 €</span></div><p>Hambúrguer com 160gr de carne de novilho, pluma de porco preto, bacon, cebola, salada ibéria, tomate, queijo mozarela e molho especial</p></li>
-        <li><div class="it-h"><b>Serpa</b><i></i><span>14,00 €</span></div><p>Hambúrguer com 160gr de carne de novilho, torresmo, queijo brie, queijo mozarela, bacon, salada ibéria e molho especial</p></li>
-        <li><div class="it-h"><b>Elvas</b><i></i><span>14,00 €</span></div><p>Hambúrguer com 160gr de carne de novilho, farinheira, ovo estrelado, queijo mozarela, salada ibéria e molho especial</p></li>
-        <li><div class="it-h"><b>Montemor-o-Novo</b><i></i><span>16,70 €</span></div><p>2 Hambúrgueres com 160gr (cada) de carne de novilho, fatia de pão alentejano, mel, queijo mozarela, bacon, cebola e molho especial</p></li>
-        <li><div class="it-h"><b>Borba</b><i></i><span>13,50 €</span></div><p>Hambúrguer com 160gr de carne de novilho, nozes, queijo presidente de erva, queijo mozarela, cebola, agrião com vinagre balsâmico e molho especial</p></li>
-        <li><div class="it-h"><b>Reguengos de Monsaraz</b><i></i><span>14,20 €</span></div><p>Hambúrguer com 160gr de carne de novilho, paiola, bacon, cebola, queijo mozarela, salada ibéria, coentros e molho especial</p></li>
-        <li><div class="it-h"><b>Vidigueira</b><i></i><span>14,20 €</span></div><p>Hambúrguer com 160gr de carne de frango, ovo estrelado, queijo cheddar, rebentos de soja, salada ibéria e molho especial</p></li>
-        <li><div class="it-h"><b>Alcáçovas</b><em class="veg">Vegetariano</em><i></i><span>13,20 €</span></div><p>Salada ibéria, couve roxa, rebentos de soja, portobello, milho, vinagre balsâmico, ovo estrelado e molho especial</p></li>
+    <div class="grupo">
+      <h3 class="cap">Hambúrgueres <span>160 g de carne · 100% novilho</span></h3>
+      <ul class="giz">
+        <li class="casa-b"><h4><span>Garfo &amp; Faka</span><b>14,60&nbsp;€</b></h4><p>ovo estrelado, bacon, cebola, pickles, queijo brie, queijo mozarela, salada ibéria e molho especial</p></li>
+        <li><h4><span>Vendas Novas</span><b>13,00&nbsp;€</b></h4><p>cebola, queijo cheddar, azeitonas, molho cervejeira e molho especial</p></li>
+        <li><h4><span>Beja</span><b>14,00&nbsp;€</b></h4><p>cogumelos, linguiça, queijo cheddar, cebola, salada ibéria, tomate e molho especial</p></li>
+        <li><h4><span>Évora</span><b>13,20&nbsp;€</b></h4><p>queijo mozarela, queijo de cabra fresco, tomate cherry, cebola, doce de abóbora e molho especial</p></li>
+        <li><h4><span>Estremoz</span><b>16,70&nbsp;€</b></h4><p>pluma de porco preto, bacon, cebola, salada ibéria, tomate, queijo mozarela e molho especial</p></li>
+        <li><h4><span>Serpa</span><b>14,00&nbsp;€</b></h4><p>torresmo, queijo brie, queijo mozarela, bacon, salada ibéria e molho especial</p></li>
+        <li><h4><span>Elvas</span><b>14,00&nbsp;€</b></h4><p>farinheira, ovo estrelado, queijo mozarela, salada ibéria e molho especial</p></li>
+        <li><h4><span>Montemor-o-Novo</span><b>16,70&nbsp;€</b></h4><p><em>2 hambúrgueres de 160 g</em> Fatia de pão alentejano, mel, queijo mozarela, bacon, cebola e molho especial</p></li>
+        <li><h4><span>Borba</span><b>13,50&nbsp;€</b></h4><p>nozes, queijo presidente de erva, queijo mozarela, cebola, agrião com vinagre balsâmico e molho especial</p></li>
+        <li><h4><span>Reguengos de Monsaraz</span><b>14,20&nbsp;€</b></h4><p>paiola, bacon, cebola, queijo mozarela, salada ibéria, coentros e molho especial</p></li>
+        <li><h4><span>Vidigueira</span><b>14,20&nbsp;€</b></h4><p><em>160 g de carne de frango</em> Ovo estrelado, queijo cheddar, rebentos de soja, salada ibéria e molho especial</p></li>
+        <li><h4><span>Alcáçovas</span><b>13,20&nbsp;€</b></h4><p><em>vegetariano</em> Salada ibéria, couve roxa, rebentos de soja, portobello, milho, vinagre balsâmico, ovo estrelado e molho especial</p></li>
       </ul>
-      <div class="extra">
-        <div>
-          <div class="it-h"><b>Menú Infantil</b><i></i><span>10,00 €</span></div>
-          <p>Hambúrguer + batata + bebida (água ou bongo). Hambúrguer com 160gr de carne de novilho e queijo cheddar</p>
-        </div>
-        <div>
-          <div class="it-h"><b>Hambúrguer do Mês</b><i></i><span>14,00 €</span></div>
-          <p>Pergunte-nos qual é o deste mês.</p>
-        </div>
+      <p class="aviso brush">Todos os hambúrgueres são acompanhados de molho especial, batata frita ou salada.</p>
+      <div class="notas">
+        <div class="nota"><h4><span>Menú Infantil</span><b>10,00&nbsp;€</b></h4><p>Hambúrguer + batata + bebida (água ou bongo). Hambúrguer com 160gr de carne de novilho e queijo cheddar</p></div>
+        <div class="nota"><h4><span>Hambúrguer do Mês</span><b>14,00&nbsp;€</b></h4><p>Pergunte-nos qual é o deste mês.</p></div>
       </div>
     </div>
 
-    <div class="cat">
-      <div class="cat-t"><h3 class="cap">Saladas</h3></div>
-      <ul class="items">
-        <li><div class="it-h"><b>Cabeça Gorda</b><i></i><span>9,50 €</span></div><p>Salada Ibéria, rebentos de soja, milho, beterraba, espargos, nozes e vinagre balsâmico de morango.</p></li>
-        <li><div class="it-h"><b>Mértola</b><i></i><span>9,20 €</span></div><p>Salada Ibéria, tomate, cebola, coentros, queijo de cabra aos cubos, azeitonas e vinagre balsâmico de morango.</p></li>
-        <li><div class="it-h"><b>Aljustrel</b><i></i><span>9,50 €</span></div><p>Salada Ibéria, tomate cherry, fruta variada, cubos de pão tostado em azeite e alho, e vinagre balsâmico de morango.</p></li>
-        <li><div class="it-h"><b>Vila Viçosa</b><i></i><span>10,50 €</span></div><p>Salada Ibéria, tomate cherry, cebola, cenoura, atum e vinagre balsâmico de morango.</p></li>
+    <div class="grupo">
+      <h3 class="cap">Saladas</h3>
+      <ul class="giz">
+        <li><h4><span>Cabeça Gorda</span><b>9,50&nbsp;€</b></h4><p>Salada Ibéria, rebentos de soja, milho, beterraba, espargos, nozes e vinagre balsâmico de morango.</p></li>
+        <li><h4><span>Mértola</span><b>9,20&nbsp;€</b></h4><p>Salada Ibéria, tomate, cebola, coentros, queijo de cabra aos cubos, azeitonas e vinagre balsâmico de morango.</p></li>
+        <li><h4><span>Aljustrel</span><b>9,50&nbsp;€</b></h4><p>Salada Ibéria, tomate cherry, fruta variada, cubos de pão tostado em azeite e alho, e vinagre balsâmico de morango.</p></li>
+        <li><h4><span>Vila Viçosa</span><b>10,50&nbsp;€</b></h4><p>Salada Ibéria, tomate cherry, cebola, cenoura, atum e vinagre balsâmico de morango.</p></li>
       </ul>
     </div>
 
-    <div class="drinks">
-      <p><b class="cap">Para beber</b><br>Dispomos de uma selecção de boas sangrias (taça e jarro), cerveja artesanal FRANZIZKANER, cerveja HEINEKEN e outras bebidas.</p>
-      <a class="btn red" href="https://wa.me/351932271760?text=Ol%C3%A1!%20Gostaria%20de%20fazer%20uma%20encomenda." target="_blank" rel="noopener">Encomendar por WhatsApp</a>
+    <div class="grupo beber">
+      <h3 class="cap">Para beber</h3>
+      <p>Dispomos de uma selecção de boas sangrias (taça e jarro), cerveja artesanal FRANZIZKANER, cerveja HEINEKEN e outras bebidas.</p>
     </div>
   </div>
 </section>
@@ -358,9 +362,9 @@ footer a:hover{color:var(--chalk)}
       <a class="btn inv" href="https://wa.me/351932271760?text=Ol%C3%A1!%20Gostaria%20de%20fazer%20uma%20encomenda." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm-3.2 5.7c.2 0 .4 0 .6.5l.8 1.9v.5l-.3.4-.4.5c-.1.1-.2.3-.1.5.1.3.6 1.1 1.400 1.800.900.900 1.700 1.200 2 1.300.2.1.4.1.5-.1l.8-1c.2-.2.4-.2.6-.1l1.700.8.4.3c.1.1.1.6-.1 1.200-.3.6-1.300 1.100-1.800 1.200-.5 0-1 .2-3.200-.7-2.700-1.100-4.400-3.800-4.500-4-.2-.2-1.100-1.400-1.100-2.700s.6-1.900.9-2.200c.2-.2.5-.3.7-.3z"/></svg>WhatsApp</a>
       <a class="btn" href="tel:+351932271760">93 22 71 760</a>
       <a class="btn" href="tel:+351212105042">212 105 042</a>
-      <div class="apps"><span>Também em</span>
-        <a class="btn" href="https://www.ubereats.com/pt/store/hamburgueria-garfo-%26-faka/9lpYOVibQKimaIcGITmMDQ" target="_blank" rel="noopener">Uber Eats</a>
-        <a class="btn" href="https://glovo.go.link/open?link_type=store&amp;store_id=203447&amp;adjust_t=s321jkn" target="_blank" rel="noopener">Glovo</a>
+      <div class="apps"><span>Também nos encontra na</span>
+        <a href="https://www.ubereats.com/pt/store/hamburgueria-garfo-%26-faka/9lpYOVibQKimaIcGITmMDQ" target="_blank" rel="noopener"><img src="img/ubereats.png" alt="Uber Eats" width="367" height="365" loading="lazy"></a>
+        <a href="https://glovo.go.link/open?link_type=store&amp;store_id=203447&amp;adjust_t=s321jkn" target="_blank" rel="noopener"><img src="img/glovo.png" alt="Glovo" width="369" height="365" loading="lazy"></a>
       </div>
     </div>
   </div>
@@ -644,11 +648,10 @@ function blit(b, a, R) {
 
 function draw() {
   const st = filmState(T);
-  const f = Math.min(st.t * FPS, LAST), i = Math.floor(f), frac = f - i;
+  const f = Math.min(st.t * FPS, LAST), i = Math.min(Math.round(f), LAST);
 
   const base = best(st.key, i);
-  const next = frac > .002 ? want(st.key, i + 1) : null;
-  for (let d = 2; d <= 8; d++) want(st.key, i + d);
+  for (let d = 1; d <= 8; d++) want(st.key, i + d);
   let seam = null, seamA = 0;
   if (st.key !== "A" && st.t < .5) {
     seamA = 1 - ss(st.t / .5);
@@ -657,7 +660,7 @@ function draw() {
   if (st.key === "A" && st.t > 3.4) { want("B", 0); want("B", 1); }
   if (st.key === "B" && st.t > 3.4) { want("C", 0); want("C", 1); want("B", LAST); }
 
-  const sig = st.key + "|" + f.toFixed(3) + "|" + T.toFixed(3) + "|" + version;
+  const sig = st.key + "|" + i + "|" + T.toFixed(3) + "|" + version;
   if (sig === lastSig) return;
   lastSig = sig;
   if (base && base !== still) lastGood = base;
@@ -670,7 +673,6 @@ function draw() {
   ctx.fillStyle = BG;
   ctx.fillRect(0, 0, W, H);
   blit(base, 1, R);
-  blit(next, frac, R);
   blit(seam, seamA, R);
 
   /* esbate esquerda, direita e fundo do frame contra a página; o topo fica como está */
