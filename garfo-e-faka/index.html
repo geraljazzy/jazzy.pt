@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Garfo e Faka | Hamburgueria Artesanal | Azeitão</title>
+<meta name="description" content="Hamburgueria em Azeitão, na Margem Sul. Hambúrgueres artesanais e 100% carne de novilho. Produtos frescos e de alta qualidade. Visite-nos!">
+<meta name="theme-color" content="#110E09">
+<link rel="preload" href="fonts/castoro-regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/jost-variable.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Castoro";font-style:normal;font-weight:400;font-display:block;src:url(fonts/castoro-regular.woff2) format("woff2")}
+@font-face{font-family:"Castoro";font-style:italic;font-weight:400;font-display:block;src:url(fonts/castoro-italic.woff2) format("woff2")}
+@font-face{font-family:"Jost";font-style:normal;font-weight:400 700;font-display:block;src:url(fonts/jost-variable.woff2) format("woff2")}
+
+:root{--bg:#110E09;--ink:#F6EEDC;--mus:#E3B23C;--dark:#17130F;--u:1px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--bg)}
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+body{background:var(--bg);color:var(--ink);font-family:"Castoro",Georgia,serif;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+button{background:none;border:0;color:inherit;cursor:pointer;font:inherit}
+
+/* ---------- nav ---------- */
+#nav{position:fixed;top:0;left:0;right:0;z-index:20;height:calc(64*var(--u));padding:0 calc(28*var(--u));display:flex;align-items:center}
+.burger{width:calc(30*var(--u));height:calc(20*var(--u));display:flex;flex-direction:column;justify-content:space-between;flex:none}
+.burger i{display:block;height:2px;border-radius:1px;background:var(--ink)}
+.wm{position:relative;white-space:nowrap;font-family:"Castoro",serif;font-weight:400}
+.wm b{position:relative;font-weight:400;display:inline-block}
+.wm svg{position:absolute;top:-.36em;left:50%;width:.32em;height:.42em;transform:translateX(-50%);fill:var(--mus)}
+#wmS{font-size:calc(25*var(--u));letter-spacing:.01em;margin-left:calc(30*var(--u))}
+#logo{position:absolute;left:50%;top:calc(37*var(--u));transform:translate(-50%,-50%);font-size:calc(42.5*var(--u));letter-spacing:.02em;line-height:1;-webkit-text-stroke:.2px currentColor}
+#logo .f1 svg{margin-left:.12em}
+#logo .f2 svg{margin-left:.05em}
+.links{margin-left:auto;display:flex;gap:calc(35*var(--u));font:600 calc(13.5*var(--u))/1 "Jost",sans-serif;letter-spacing:.14em;text-transform:uppercase}
+.pill{margin-left:calc(28*var(--u));height:calc(40*var(--u));padding:0 calc(20*var(--u));display:inline-flex;align-items:center;font:600 calc(13*var(--u))/1 "Jost",sans-serif;letter-spacing:.14em;text-transform:uppercase;border:1.5px solid var(--mus);color:var(--mus);border-radius:999px;white-space:nowrap}
+.search{margin-left:calc(24*var(--u));width:calc(26*var(--u));height:calc(26*var(--u));flex:none}
+.search svg{width:100%;height:100%;fill:none;stroke:var(--ink);stroke-width:1.8;stroke-linecap:round}
+
+#chat{position:fixed;z-index:21;right:calc(26*var(--u));bottom:calc(50vh - 392*var(--u));width:calc(72*var(--u));height:calc(72*var(--u));border-radius:50%;background:var(--mus);display:flex;align-items:center;justify-content:center}
+#chat svg{width:44%;height:44%;fill:none;stroke:var(--dark);stroke-width:1.9;stroke-linejoin:round}
+
+/* ---------- stage ---------- */
+#story{position:relative;height:700vh}
+#stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:var(--bg)}
+#plate{position:absolute;left:0;top:0;opacity:0;visibility:hidden;display:block;max-width:none;user-select:none;pointer-events:none}
+#cv{position:absolute;inset:0;width:100%;height:100%;display:block}
+.ui{position:absolute;inset:0;pointer-events:none}
+.ui a,.ui button{pointer-events:auto}
+.blk{position:absolute;will-change:opacity,transform}
+
+.eb{font:600 calc(17.5*var(--u))/1 "Jost",sans-serif;letter-spacing:.16em;color:var(--mus);text-transform:uppercase}
+.h{font-family:"Castoro",serif;font-weight:400;text-transform:uppercase;font-size:calc(55*var(--u));line-height:1.02;letter-spacing:-.008em;-webkit-text-stroke:.2px currentColor}
+.p{font-family:"Castoro",serif;font-weight:400;font-size:calc(25.5*var(--u));line-height:1.36;color:rgba(246,238,220,.86)}
+.btn{display:inline-flex;align-items:center;height:calc(54*var(--u));padding:0 calc(26*var(--u));gap:calc(14*var(--u));font:600 calc(15.5*var(--u))/1 "Jost",sans-serif;letter-spacing:.14em;text-transform:uppercase;border:1.5px solid var(--mus);color:var(--mus);border-radius:999px;white-space:nowrap}
+.btn svg{width:calc(22*var(--u));height:calc(12*var(--u));fill:none;stroke:currentColor;stroke-width:1.6;flex:none;overflow:visible}
+.btn.fill{background:var(--mus);color:var(--dark)}
+.reveal{opacity:0}
+
+#s1a{left:calc(50% - 646*var(--u));top:calc(50% - 187*var(--u))}
+#s1a h1{margin-top:calc(26*var(--u));font-size:calc(48*var(--u));line-height:1.067}
+#s1a .btn{margin-top:calc(22*var(--u));padding:0 calc(30*var(--u)) 0 calc(29*var(--u));gap:calc(22*var(--u))}
+#s1b{left:calc(50% + 268*var(--u));top:calc(50% - 150*var(--u))}
+#s1b h2{font-size:calc(52.5*var(--u));line-height:1.067;letter-spacing:.088em}
+#s1b .p{margin-top:calc(20*var(--u));width:calc(380*var(--u))}
+#s1b .btn{display:none}
+
+#s2t{left:0;right:0;top:calc(50% - 335*var(--u));text-align:center}
+#s2t .h{margin-top:calc(29*var(--u));letter-spacing:.04em}
+.lab{position:absolute;display:flex;align-items:center;gap:calc(12*var(--u));font:600 calc(18.5*var(--u))/1 "Jost",sans-serif;letter-spacing:.15em;text-transform:uppercase;white-space:nowrap;visibility:hidden}
+.lab i{display:block;height:1.5px;background:var(--ink);transform-origin:100% 50%;flex:none}
+.arr{position:absolute;top:calc(50% + 47*var(--u));width:calc(20*var(--u));height:calc(40*var(--u));margin-top:calc(-20*var(--u));visibility:hidden}
+.arr svg{width:100%;height:100%;fill:none;stroke:var(--ink);stroke-width:2;display:block}
+#prev{left:calc(28*var(--u))}
+#next{right:calc(28*var(--u))}
+
+#dash{position:absolute;left:0;right:0;top:calc(50% + 388*var(--u));display:flex;justify-content:center;gap:calc(16*var(--u));pointer-events:none}
+#dash i{width:calc(44*var(--u));height:2.5px;background:var(--ink);opacity:.85;transition:background .4s}
+#dash i.on{background:var(--mus);opacity:1}
+
+#s3t{left:calc(50% - 644*var(--u));top:calc(50% - 321*var(--u));visibility:hidden}
+#s3t .h{letter-spacing:.045em}
+#s3t .it{font-style:italic;font-size:calc(31*var(--u));line-height:1.2;margin-top:calc(-4*var(--u))}
+#s3t .btn{margin-top:calc(24*var(--u));height:calc(55*var(--u));padding:0 calc(34*var(--u))}
+.tag{position:absolute;display:flex;flex-direction:column;align-items:center;gap:calc(8*var(--u));font:600 calc(17*var(--u))/1 "Jost",sans-serif;letter-spacing:.15em;text-indent:.15em;text-transform:uppercase;white-space:nowrap;visibility:hidden}
+.tag i{display:block;width:1.5px;height:calc(20*var(--u));background:var(--ink)}
+
+
+/* ---------- footer ---------- */
+footer{position:relative;z-index:1;background:var(--bg);border-top:1px solid rgba(246,238,220,.14);padding:72px max(28px,calc(50vw - 646px)) 110px}
+.fgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:48px}
+footer .eb{font-size:13px;margin-bottom:16px}
+footer p{font-size:19px;line-height:1.5;color:rgba(246,238,220,.86)}
+footer p.sm{margin-top:12px;font-style:italic;font-size:17px}
+footer small{font:400 12px/1 "Jost",sans-serif;letter-spacing:.04em;opacity:.6;white-space:nowrap}
+footer a:hover{color:var(--mus)}
+.fbar{margin-top:56px;display:flex;flex-wrap:wrap;gap:14px 28px;justify-content:space-between;font:600 11.5px/1.4 "Jost",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:rgba(246,238,220,.6)}
+.fl{display:flex;flex-wrap:wrap;gap:10px 24px}
+.mb{display:none}
+
+/* ---------- phones / narrow portrait ---------- */
+@media (max-width:820px){
+  #nav{height:64px;padding:0 18px}
+  .burger{width:24px;height:16px}
+  #wmS,.links,.search{display:none}
+  #logo{left:47%;top:32px;font-size:clamp(19px,5.2vw,26px)}
+  .pill{margin-left:auto;height:30px;padding:0 11px;font-size:9.5px;letter-spacing:.12em}
+  #chat{width:52px;height:52px;right:16px;bottom:16px}
+  .h,#s1a h1,#s1b h2{font-size:clamp(29px,6.4vw,50px);line-height:1.06;letter-spacing:normal}
+  .eb{font-size:11px}
+  .p{font-size:clamp(15px,2.3vw,19px);line-height:1.4}
+  .btn{height:40px;padding:0 18px;font-size:11.5px;gap:10px}
+  .btn svg{width:18px;height:10px}
+  #s1a{left:22px;top:84px}
+  #s1a h1{margin-top:14px}
+  #s1a .btn{display:none}
+  #s1b{left:22px;top:auto;bottom:70px}
+  #s1b h2{display:none}
+  #s1b .p{margin-top:0;width:auto;max-width:330px;padding-right:22px}
+  #s1b .p br{display:none}
+  #s1b .btn{display:inline-flex;margin-top:16px}
+  #s2t{top:84px;padding:0 16px}
+  #s2t .h{margin-top:14px;font-size:clamp(22px,5.6vw,42px);letter-spacing:normal}
+  .arr{display:none}
+  .lab{font-size:10.5px;gap:7px}
+  #s3t{left:22px;top:84px}
+  #s3t .h{letter-spacing:normal}
+  #s3t .it{font-size:19px;margin-top:2px}
+  #s3t .btn{margin-top:14px;height:40px;padding:0 18px}
+  .tag{font-size:9.5px;gap:5px}
+  .tag i{height:8px}
+  .mb{display:inline}
+  .tag{text-align:center;line-height:1.15;letter-spacing:.1em;text-indent:.1em}
+  footer{padding:48px 22px 96px}
+  .fgrid{grid-template-columns:1fr;gap:32px}
+  footer p{font-size:17px}
+  #dash{top:auto;bottom:22px;gap:10px}
+  #dash i{width:28px}
+}
+</style>
+</head>
+<body>
+
+<nav id="nav" aria-label="Principal">
+  <button class="burger" aria-label="Menu"><i></i><i></i><i></i></button>
+  <a class="wm" id="wmS" href="#">GARFO <b>&amp;<svg viewBox="0 0 12 16" aria-hidden="true"><path d="M6 0c1 3 5 5 5 9.5A5 5 0 0 1 1 9.5C1 7 3 6 3 3.5 4.5 5 4.8 6 5 7 6 5 6.5 3 6 0z"/></svg></b> FAKA</a>
+  <a class="wm" id="logo" href="#" aria-label="Garfo &amp; Faka — início">GA<b class="f1">R<svg viewBox="0 0 12 16" aria-hidden="true"><path d="M6 0c1 3 5 5 5 9.5A5 5 0 0 1 1 9.5C1 7 3 6 3 3.5 4.5 5 4.8 6 5 7 6 5 6.5 3 6 0z"/></svg></b>FO <b class="f2">&amp;<svg viewBox="0 0 12 16" aria-hidden="true"><path d="M6 0c1 3 5 5 5 9.5A5 5 0 0 1 1 9.5C1 7 3 6 3 3.5 4.5 5 4.8 6 5 7 6 5 6.5 3 6 0z"/></svg></b> FAKA</a>
+  <div class="links">
+    <a href="https://www.hamburgueriagarfoefaka.pt/hamburgueria">Sobre</a>
+    <a href="https://www.hamburgueriagarfoefaka.pt/menu">Menu</a>
+    <a href="#contactos">Contactos</a>
+  </div>
+  <a class="pill" href="tel:+351932271760">Encomendar</a>
+  <a class="search" href="tel:+351212105042" aria-label="Ligar 212 105 042"><svg viewBox="0 0 24 24"><path d="M5 3.5h3.6l1.7 4.6-2.3 1.5a11.5 11.5 0 0 0 6.4 6.4l1.5-2.3 4.6 1.7V19a2 2 0 0 1-2.2 2A16.6 16.6 0 0 1 3 5.7a2 2 0 0 1 2-2.2z" stroke-linejoin="round"/></svg></a>
+</nav>
+
+<a id="chat" href="#contactos" aria-label="Contacte-nos"><svg viewBox="0 0 24 24"><path d="M4 5.5h16v10.5H10l-4.5 3.5V16H4z"/></svg></a>
+
+<main>
+<section id="story">
+  <div id="stage">
+    <img id="plate" alt="Seis hambúrgueres em pedestais de pedra escura">
+    <canvas id="cv" aria-label="Um hambúrguer a ser montado, camada a camada" role="img"></canvas>
+
+    <div class="ui" id="u1">
+      <div class="blk" id="s1a">
+        <div class="eb reveal">Hamburgueria artesanal — Azeitão</div>
+        <h1 class="h reveal">O melhor<br>hambúrguer da<br>Margem Sul.</h1>
+        <a class="btn reveal" href="https://www.hamburgueriagarfoefaka.pt/menu"><span>Ver menu</span><svg viewBox="0 0 22 12"><path d="M0 6h20M15 1l5 5-5 5"/></svg></a>
+      </div>
+      <div class="blk" id="s1b">
+        <h2 class="h reveal">100%<br>novilho.</h2>
+        <p class="p reveal">Processo verdadeiramente artesanal, produtos frescos e 160&nbsp;g de carne de novilho em cada hambúrguer. Desde 2015.</p>
+        <a class="btn" href="https://www.hamburgueriagarfoefaka.pt/menu"><span>Ver menu</span><svg viewBox="0 0 22 12"><path d="M0 6h20M15 1l5 5-5 5"/></svg></a>
+      </div>
+    </div>
+
+    <div class="ui" id="u2">
+      <div class="blk" id="s2t" style="visibility:hidden">
+        <div class="eb">Feito à mão, camada a camada</div>
+        <h2 class="h">Sabor em cada camada.</h2>
+      </div>
+      <div class="lab"><i></i><span>Pão</span></div>
+      <div class="lab"><i></i><span>Molho especial</span></div>
+      <div class="lab"><i></i><span>100% novilho</span></div>
+      <div class="lab"><i></i><span>Pickles</span></div>
+      <button class="arr" id="prev" aria-label="Anterior"><svg viewBox="0 0 26 44"><path d="M24 2L3 22l21 20"/></svg></button>
+      <button class="arr" id="next" aria-label="Seguinte"><svg viewBox="0 0 26 44"><path d="M2 2l21 20L2 42"/></svg></button>
+    </div>
+
+    <div class="ui" id="u3">
+      <div class="blk" id="s3t">
+        <h2 class="h">Uma viagem<br>pelo Alentejo.</h2>
+        <div class="it">Cada hambúrguer, uma terra.</div>
+        <a class="btn fill" href="https://www.hamburgueriagarfoefaka.pt/menu"><span>Ver menu</span><svg viewBox="0 0 22 12"><path d="M0 6h20M15 1l5 5-5 5"/></svg></a>
+      </div>
+      <div class="tag"><span>Vendas<br class="mb"> Novas</span><i></i></div>
+      <div class="tag"><span>Serpa</span><i></i></div>
+      <div class="tag"><span>Beja</span><i></i></div>
+      <div class="tag"><span>Vidigueira</span><i></i></div>
+      <div class="tag"><span>Eztremoz</span><i></i></div>
+      <div class="tag"><span>Alcáçovas</span><i></i></div>
+    </div>
+
+    <div id="dash"><i class="on"></i><i></i><i></i></div>
+  </div>
+</section>
+</main>
+
+<footer id="contactos">
+  <div class="fgrid">
+    <div>
+      <div class="eb">Visite-nos</div>
+      <p>Rua Lisboa 327<br>2925-558 Vila Nogueira de Azeitão</p>
+      <p class="sm">Agora, com serviços de Take-Away e Home Delivery.</p>
+    </div>
+    <div>
+      <div class="eb">Contactos</div>
+      <p><a href="tel:+351212105042">212 105 042</a> <small>(chamada rede fixa nacional)</small><br>
+      <a href="tel:+351932271760">93 22 71 760</a> <small>(chamada rede móvel nacional)</small><br>
+      <a href="mailto:soniacarvalheira@gmail.com">soniacarvalheira@gmail.com</a></p>
+    </div>
+    <div>
+      <div class="eb">Horário</div>
+      <p>Segunda — Encerrado<br>Terça a Sexta — 11h30 às 14h45 e 18h30 às 22h<br>Sábado — 11h30 às 15h e 18h30 às 22h<br>Domingo — 11h30 às 15h</p>
+    </div>
+  </div>
+  <div class="fbar">
+    <span>© 2026 Hamburgueria Garfo e Faka</span>
+    <span class="fl">
+      <a href="https://www.instagram.com/hamburgueria_garfo_e_faka/" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://www.facebook.com/p/Hamburgueria-Garfo-Faka-100063529630299/" target="_blank" rel="noopener">Facebook</a>
+      <a href="https://www.hamburgueriagarfoefaka.pt/politica-privacidade">Política de Privacidade</a>
+      <a href="https://www.hamburgueriagarfoefaka.pt/politica-cookies">Política de Cookies</a>
+      <a href="https://www.livroreclamacoes.pt/Inicio/" target="_blank" rel="noopener">Livro de Reclamações</a>
+    </span>
+  </div>
+</footer>
+
+<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+<script>
+(() => {
+"use strict";
+
+/* ---------- assets ---------- */
+const CDN = "https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/";
+const CLIP_URL = {
+  A: CDN + "hf_20261212_185835_f1253cbc-996a-490c-905d-677c6da14425.mp4",
+  B: CDN + "hf_20261212_185836_305ff7ff-0eaa-40a9-8ebd-80013923a8f3.mp4",
+  C: CDN + "hf_20261212_185838_789c527a-dfa7-4c0e-b4c7-0dfcd9f9d5cc.mp4"
+};
+const IMG = f => "https://images.higgs.ai/?default=1&output=webp&url=" + encodeURIComponent(CDN + f) + "&w=1920&q=85";
+const STILL_URL = IMG("hf_20261212_185633_233ef90f-8e7e-4053-b048-5912caa9ab42.png");
+const PLATE_URL = IMG("hf_20261212_185641_f515eecd-aa12-4321-bd19-745355e006db.png");
+const MP4BOX_URL = "https://unpkg.com/mp4box@0.5.2/dist/mp4box.all.min.js";
+
+const BG = "#110E09", FPS = 25, NFR = 106, LAST = NFR - 1;
+const LABELS_D = [[874, 239], [866, 335], [898, 531], [866, 623]];
+const LABELS_M = [[.612, .232], [.595, .357], [.617, .598], [.598, .710]];
+const TAGS = [[.0993, .479], [.268, .421], [.4174, .495], [.568, .321], [.720, .509], [.8917, .396]];
+
+/* ---------- helpers ---------- */
+const $ = id => document.getElementById(id);
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const lerp = (a, b, t) => a + (b - a) * t;
+const seg = (v, a, b) => clamp((v - a) / (b - a));
+const ss = t => t * t * (3 - 2 * t);
+const eio = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+const eoc = t => 1 - Math.pow(1 - t, 3);
+
+const root = document.documentElement, story = $("story"), stage = $("stage");
+const cv = $("cv"), ctx = cv.getContext("2d"), plateEl = $("plate");
+const s1a = $("s1a"), s1b = $("s1b"), s2t = $("s2t"), s3t = $("s3t"), dash = $("dash");
+const labs = [...document.querySelectorAll(".lab")], tags = [...document.querySelectorAll(".tag")];
+const arrs = [$("prev"), $("next")], dashes = [...dash.children];
+const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+let W = 0, H = 0, u = 1, mobile = false, dpr = 1, scrollLen = 1;
+let plate = { x: 0, y: 0, w: 0, h: 0 }, tagFs = 17, version = 0, lastSig = "";
+
+function show(el, o, tf) {
+  el.style.opacity = o;
+  el.style.visibility = o <= 0.001 ? "hidden" : "visible";
+  if (tf !== undefined) el.style.transform = tf;
+}
+
+/* ---------- layout ---------- */
+function frameRect(k2) {
+  if (mobile) {
+    const w = 2.2 * W, h = w * 9 / 16;
+    const cx = lerp(.5, .385, k2) * W, cy = lerp(.47, .53, k2) * H;
+    return { x: cx - .485 * w, y: cy - .5 * h, w, h };
+  }
+  const w = lerp(1394, 1477, k2) * u;
+  return {
+    x: W / 2 + lerp(4, -16, k2) * u - lerp(.492, .48, k2) * w,
+    y: H / 2 + lerp(-431, -374, k2) * u, w, h: w * 9 / 16
+  };
+}
+
+function layout() {
+  W = window.innerWidth;
+  H = stage.clientHeight || window.innerHeight;
+  mobile = W <= 820;
+  u = mobile ? 1 : Math.min(W / 1440, H / 810);
+  root.style.setProperty("--u", u + "px");
+  scrollLen = (mobile ? 5.2 : 6) * H;
+  story.style.height = (H + scrollLen) + "px";
+  dpr = Math.min(window.devicePixelRatio || 1, 2);
+  cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+
+  if (mobile) {
+    const pw = 1.04 * W, ph = pw * 9 / 16;
+    const top = s3t.offsetTop + s3t.offsetHeight + 24, bot = H - 70;
+    plate = { x: (W - pw) / 2, y: (top + bot) / 2 - ph / 2, w: pw, h: ph };
+  } else {
+    plate = { x: W / 2 - 720 * u, y: H / 2 - 405 * u, w: 1440 * u, h: 810 * u };
+  }
+  Object.assign(plateEl.style, { left: plate.x + "px", top: plate.y + "px", width: plate.w + "px", height: plate.h + "px" });
+
+  tagFs = parseFloat(getComputedStyle(tags[0]).fontSize) || 17;
+  tags.forEach((t, i) => {
+    t.style.left = (plate.x + TAGS[i][0] * plate.w) + "px";
+    const tick = t.lastElementChild.offsetHeight, gap = parseFloat(getComputedStyle(t).rowGap) || 0;
+    t.style.top = (plate.y + TAGS[i][1] * plate.h + tagFs / 2 + gap + tick) + "px";
+  });
+
+  const R = frameRect(1);
+  labs.forEach((l, i) => {
+    let x0, x1, y;
+    if (mobile) { x0 = R.x + LABELS_M[i][0] * R.w + 7; x1 = .655 * W; y = R.y + LABELS_M[i][1] * R.h; }
+    else { x0 = W / 2 + (LABELS_D[i][0] - 720) * u; x1 = W / 2 + 240 * u; y = H / 2 + (LABELS_D[i][1] - 405) * u; }
+    l.style.left = x0 + "px"; l.style.top = y + "px";
+    l.firstElementChild.style.width = Math.max(4, x1 - x0) + "px";
+  });
+  lastSig = "";
+}
+
+/* ---------- film: decode every frame up front ---------- */
+const clips = { A: { blobs: [] }, B: { blobs: [] }, C: { blobs: [] } };
+const still = new Image();
+let stillOk = false;
+
+const WORKER_SRC = `
+importScripts(${JSON.stringify(MP4BOX_URL)});
+self.onmessage = async e => {
+  const { key, url } = e.data;
+  const fail = m => self.postMessage({ key, error: String(m) });
+  try {
+    const buf = await (await fetch(url, { mode: "cors" })).arrayBuffer();
+    const oc = new OffscreenCanvas(1600, 900), cx = oc.getContext("2d");
+    const jobs = [];
+    const dec = new VideoDecoder({
+      output: f => {
+        const i = Math.round(f.timestamp / 1e6 * 25);
+        cx.drawImage(f, 0, 0, 1600, 900);
+        f.close();
+        jobs.push(oc.convertToBlob({ type: "image/jpeg", quality: .9 }).then(blob => self.postMessage({ key, i, blob })));
+      },
+      error: fail
+    });
+    const file = MP4Box.createFile();
+    let track = null, fed = 0;
+    file.onError = fail;
+    file.onReady = info => {
+      track = info.videoTracks[0];
+      let description;
+      const trak = file.getTrackById(track.id);
+      for (const en of trak.mdia.minf.stbl.stsd.entries) {
+        const box = en.avcC || en.hvcC;
+        if (box) {
+          const ds = new DataStream(undefined, 0, DataStream.BIG_ENDIAN);
+          box.write(ds);
+          description = new Uint8Array(ds.buffer, 8);
+        }
+      }
+      dec.configure({ codec: track.codec, codedWidth: track.video.width, codedHeight: track.video.height, description });
+      file.setExtractionOptions(track.id, null, { nbSamples: 1000 });
+      file.start();
+    };
+    file.onSamples = (id, user, samples) => {
+      for (const s of samples) {
+        dec.decode(new EncodedVideoChunk({
+          type: s.is_sync ? "key" : "delta",
+          timestamp: s.cts * 1e6 / s.timescale,
+          duration: s.duration * 1e6 / s.timescale,
+          data: s.data
+        }));
+      }
+      fed += samples.length;
+      if (fed >= track.nb_samples) {
+        dec.flush().then(() => Promise.all(jobs)).then(() => self.postMessage({ key, done: true })).catch(fail);
+      }
+    };
+    buf.fileStart = 0;
+    file.appendBuffer(buf);
+    file.flush();
+  } catch (err) { fail(err); }
+};`;
+
+function decodeClip(key) {
+  return new Promise(resolve => {
+    if (!("VideoDecoder" in window) || !("OffscreenCanvas" in window)) return resolve(false);
+    let w;
+    try { w = new Worker(URL.createObjectURL(new Blob([WORKER_SRC], { type: "text/javascript" }))); }
+    catch (e) { return resolve(false); }
+    const end = ok => { w.terminate(); resolve(ok); };
+    w.onmessage = e => {
+      const d = e.data;
+      if (d.blob) { if (d.i >= 0 && d.i < NFR) { clips[key].blobs[d.i] = d.blob; version++; } }
+      else if (d.done) end(true);
+      else if (d.error) { console.warn("clip " + key + ":", d.error); end(false); }
+    };
+    w.onerror = () => end(false);
+    w.postMessage({ key, url: CLIP_URL[key] });
+  });
+}
+
+/* ---------- film: bitmap LRU ---------- */
+const cache = new Map();
+let lastGood = null;
+
+function want(key, i) {
+  if (i < 0 || i > LAST) return null;
+  const blob = clips[key].blobs[i];
+  if (!blob) return null;
+  const id = key + i;
+  let e = cache.get(id);
+  if (e) { cache.delete(id); cache.set(id, e); return e.bmp; }
+  e = { bmp: null };
+  cache.set(id, e);
+  createImageBitmap(blob).then(bm => {
+    if (cache.get(id) === e) { e.bmp = bm; version++; } else bm.close();
+  }).catch(() => { if (cache.get(id) === e) cache.delete(id); });
+  while (cache.size > 60) {
+    const [k, old] = cache.entries().next().value;
+    cache.delete(k);
+    if (old.bmp) { if (old.bmp === lastGood) lastGood = null; old.bmp.close(); }
+  }
+  return null;
+}
+const peek = (key, i) => { const e = cache.get(key + i); return e ? e.bmp : null; };
+
+/* The frame to show for (key, i): itself, else the last decoded frame before it, never a blank. */
+function best(key, i) {
+  const blobs = clips[key].blobs;
+  let j = i;
+  while (j >= 0 && !blobs[j]) j--;
+  if (j >= 0) {
+    const b = want(key, j);
+    if (b) return b;
+    for (let k = j - 1; k >= 0 && k > j - 24; k--) { const p = peek(key, k); if (p) return p; }
+  }
+  if (key === "C") return best("B", LAST);
+  if (key === "B") return best("A", LAST);
+  return lastGood || (stillOk ? still : null);
+}
+
+/* ---------- film: timeline ---------- */
+let introStart = null, introDone = reduced, prevF = 0, dir = 1;
+
+function filmState(s, now) {
+  if (s > 0) introDone = true;
+  if (s <= 0) {
+    let t = introDone ? 4.24 : introStart === null ? 0 : (now - introStart) / 1000;
+    if (t >= 4.2) t = 4.24;
+    return { key: "A", t };
+  }
+  if (s < .30) return { key: "B", t: s / .30 * 2 };
+  if (s < .40) return { key: "B", t: 2 + 2.2 * eoc(seg(s, .30, .40)) };
+  if (s < .55) return { key: "B", t: 4.2 };
+  if (s < .75) return { key: "C", t: seg(s, .55, .75) * 3.3 };
+  return { key: "C", t: 3.3 };
+}
+
+const srcH = b => b.naturalHeight || b.height;
+const srcW = b => b.naturalWidth || b.width;
+
+function blit(b, a, R, stretch) {
+  if (!b || a <= 0) return;
+  ctx.globalAlpha = a;
+  try {
+    ctx.drawImage(b, R.x, R.y, R.w, R.h);
+    if (stretch && R.y > 0) ctx.drawImage(b, 0, 0, srcW(b), Math.max(1, srcH(b) * 2 / 900), R.x, 0, R.w, R.y + .5);
+  } catch (e) {}
+  ctx.globalAlpha = 1;
+}
+
+function draw(s, now) {
+  const st = filmState(s, now);
+  const f = Math.min(st.t * FPS, LAST), i = Math.floor(f), frac = f - i;
+  const sig = st.key + "|" + f.toFixed(3) + "|" + s.toFixed(5) + "|" + version;
+  if (f !== prevF) { dir = f > prevF ? 1 : -1; prevF = f; }
+
+  // current frame first, then neighbours in the scroll direction
+  const base = best(st.key, i);
+  const next = frac > .002 ? want(st.key, i + 1) : null;
+  for (let d = 2; d <= 8; d++) want(st.key, i + dir * d);
+  for (let d = 0; d <= 3; d++) want(st.key, i - dir * d);
+  let seam = null, seamA = 0;
+  if (st.key !== "A" && st.t < .5 && s > 0) {
+    seamA = 1 - ss(st.t / .5);
+    seam = want(st.key === "B" ? "A" : "B", LAST);
+  } else if (st.key === "B" && st.t < 1.2) want("A", LAST);
+  if (st.key === "B" && st.t > 3.6) { want("C", 0); want("C", 1); }
+  if (st.key === "C" && st.t < 1.2) want("B", LAST);
+
+  if (sig === lastSig) return;
+  lastSig = sig;
+  if (base && base !== still) lastGood = base;
+
+  const k2 = eio(seg(s, .02, .14));
+  const land = eio(seg(s, .75, .85));
+  let R = frameRect(k2);
+
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.globalCompositeOperation = "source-over";
+
+  if (land > 0) {
+    // fly to the TRUFFLE plinth, cut out of its stage
+    const k = (.151 * plate.w) / (.346 * R.w);
+    const c0x = R.x + .493 * R.w, c0y = R.y + .53 * R.h;
+    const c1x = plate.x + .4155 * plate.w;
+    const c1y = plate.y + .808 * plate.h - (.833 - .53) * R.h * k;
+    const sc = lerp(1, k, land), cx = lerp(c0x, c1x, land), cy = lerp(c0y, c1y, land);
+    const w = R.w * sc, h = R.h * sc;
+    R = { x: cx - .493 * w, y: cy - .53 * h, w, h };
+    ctx.clearRect(0, 0, W, H);
+    blit(base, 1, R, false);
+    blit(next, frac, R, false);
+    const m = lerp(3, 1, clamp(land * 3));
+    ctx.save();
+    ctx.globalCompositeOperation = "destination-in";
+    ctx.translate(cx, cy);
+    ctx.scale(.2 * w * m, .36 * h * m);
+    const g = ctx.createRadialGradient(0, 0, 0, 0, 0, 1);
+    g.addColorStop(0, "rgba(0,0,0,1)"); g.addColorStop(.8, "rgba(0,0,0,1)"); g.addColorStop(1, "rgba(0,0,0,0)");
+    ctx.fillStyle = g;
+    ctx.fillRect(-1e4, -1e4, 2e4, 2e4);
+    ctx.restore();
+    return;
+  }
+
+  ctx.fillStyle = BG;
+  ctx.fillRect(0, 0, W, H);
+  blit(base, 1, R, true);
+  blit(next, frac, R, true);
+  blit(seam, seamA, R, true);
+
+  // feather left, right and bottom edges into the page; the top is left alone
+  const fe = Math.max(40, .04 * R.w), x2 = R.x + R.w, y2 = R.y + R.h;
+  const grad = (ax, ay, bx, by) => {
+    const g = ctx.createLinearGradient(ax, ay, bx, by);
+    g.addColorStop(0, "rgba(17,14,9,1)"); g.addColorStop(1, "rgba(17,14,9,0)");
+    return g;
+  };
+  ctx.fillStyle = grad(R.x, 0, R.x + fe, 0); ctx.fillRect(R.x - 1, 0, fe + 1, H);
+  ctx.fillStyle = grad(x2, 0, x2 - fe, 0); ctx.fillRect(x2 - fe, 0, fe + 1, H);
+  ctx.fillStyle = grad(0, y2, 0, y2 - fe); ctx.fillRect(0, y2 - fe, W, fe + 1);
+  ctx.fillStyle = BG;
+  if (R.x > 0) ctx.fillRect(0, 0, R.x, H);
+  if (x2 < W) ctx.fillRect(x2, 0, W - x2, H);
+  if (y2 < H) ctx.fillRect(0, y2, W, H - y2);
+}
+
+/* ---------- UI over the scroll ---------- */
+function ui(s) {
+  const o1 = 1 - ss(seg(s, .02, .085)), d1 = "translateY(" + (-seg(s, 0, .1) * 60 * u) + "px)";
+  show(s1a, o1, d1); show(s1b, o1, d1);
+
+  const tin = ss(seg(s, .06, .12)), tout = 1 - ss(seg(s, .60, .72));
+  const ty = (1 - eoc(seg(s, .06, .13))) * 26 * u - eio(seg(s, .60, .72)) * .28 * H;
+  show(s2t, tin * tout, "translateY(" + ty + "px)");
+
+  const lout = 1 - ss(seg(s, .555, .585));
+  labs.forEach((l, i) => {
+    const a = seg(s, .36 + .012 * i, .40 + .012 * i);
+    show(l, ss(a) * lout, "translateY(-50%)");
+    l.firstElementChild.style.transform = "scaleX(" + lerp(.2, 1, eoc(a)) + ")";
+  });
+
+  const ao = ss(seg(s, .10, .14)) * (1 - ss(seg(s, .58, .66)));
+  arrs.forEach(a => show(a, ao));
+
+  dashes.forEach((d, i) => d.classList.toggle("on", i === (s < .08 ? 0 : 1)));
+  show(dash, 1 - ss(seg(s, .68, .76)));
+
+  const a3 = seg(s, .80, .88);
+  show(s3t, ss(a3), "translateY(" + ((1 - eoc(a3)) * 30 * u) + "px)");
+  tags.forEach((t, i) => {
+    const a = seg(s, .83 + .01 * i, .89 + .01 * i);
+    show(t, ss(a), "translate(-50%,calc(-100% + " + ((1 - eoc(a)) * 10) + "px))");
+  });
+
+  show(plateEl, ss(seg(s, .765, .845)));
+}
+
+/* ---------- scroll + loop ---------- */
+let lenis = null;
+if (window.Lenis && !reduced) {
+  lenis = new Lenis({ duration: 1.35, easing: t => Math.min(1, 1.001 - Math.pow(2, -10 * t)), smoothWheel: true });
+}
+const goTo = sv => {
+  const y = sv * scrollLen;
+  if (lenis) lenis.scrollTo(y, { duration: 1.2 });
+  else window.scrollTo({ top: y, behavior: reduced ? "auto" : "smooth" });
+};
+$("next").addEventListener("click", () => goTo(.40));
+$("prev").addEventListener("click", () => goTo(.30));
+document.querySelectorAll("a.noop").forEach(a => a.addEventListener("click", e => e.preventDefault()));
+
+function tick(now) {
+  if (lenis) lenis.raf(now);
+  const s = clamp(window.scrollY / scrollLen);
+  ui(s);
+  draw(s, now);
+  requestAnimationFrame(tick);
+}
+
+let rw = 0;
+window.addEventListener("resize", () => {
+  // phones fire resize when the URL bar slides; only relayout when it matters
+  if (window.innerWidth === rw && mobile && Math.abs(stage.clientHeight - H) < 1) return;
+  rw = window.innerWidth; layout(); if (lenis) lenis.resize();
+});
+
+/* ---------- load sequence ---------- */
+plateEl.src = PLATE_URL;
+still.crossOrigin = "anonymous";
+still.onload = () => { stillOk = true; version++; };
+still.src = STILL_URL;
+
+layout();
+requestAnimationFrame(tick);
+
+const fontsReady = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();
+fontsReady.then(() => {
+  layout();
+  const els = [...document.querySelectorAll(".reveal")];
+  if (reduced || !els[0].animate) { els.forEach(e => e.style.opacity = 1); return; }
+  els.forEach((e, i) => e.animate(
+    [{ opacity: 0, transform: "translateY(16px)" }, { opacity: 1, transform: "none" }],
+    { duration: 1000, delay: 150 + 80 * i, easing: "cubic-bezier(.2,.7,.2,1)", fill: "forwards" }
+  ));
+  setTimeout(() => els.forEach(e => e.style.opacity = 1), 2600);
+});
+
+(async () => {
+  await Promise.race([decodeClip("A"), new Promise(r => setTimeout(r, 15000))]);
+  if (!introDone) introStart = performance.now();
+  await decodeClip("B");
+  await decodeClip("C");
+})();
+})();
+</script>
+</body>
+</html>
