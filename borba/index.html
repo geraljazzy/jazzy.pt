@@ -2,8 +2,9 @@
 <html lang="pt">
 <head>
 <meta charset="utf-8">
+<meta name="description" content="Casa Borba Pizzaria, em Brejos de Azeitão. Massa de fermentação natural lenta, feita à mão todos os dias.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Casa Borba Pizzaria · Azeitão — proposta (rascunho)</title>
+<title>Casa Borba Pizzaria · Azeitão</title>
 <style>
   *{box-sizing:border-box;margin:0}
   body{background:#0d0906;color:#f3e9da;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif}
@@ -27,8 +28,57 @@
   .ops{position:absolute;left:0;bottom:0;z-index:2;display:flex;flex-wrap:wrap;gap:8px;padding:clamp(16px,3vw,32px);max-width:calc(100% - 120px)}
   .ops button{font:inherit;font-size:13px;color:#f3e9da;background:rgba(13,9,6,.6);border:1px solid rgba(243,233,218,.35);border-radius:999px;padding:9px 14px;cursor:pointer}
   .ops button.sel{background:#f3e9da;color:#0d0906}
-  .note{padding:28px clamp(20px,4vw,48px);font-size:14px;line-height:1.6;color:#a8977f;max-width:80ch}
   @media (max-width:800px){.hero video{object-position:36% 50%}.hero::after{background:linear-gradient(180deg,rgba(13,9,6,.82) 0,rgba(13,9,6,.5) 34%,rgba(13,9,6,0) 62%)}.top a:not(.pill){display:none}}
+
+  html{scroll-behavior:smooth;scroll-padding-top:72px}
+  ::selection{background:#e2733a;color:#0d0906}
+  :focus-visible{outline:2px solid #e2733a;outline-offset:3px}
+  .top{position:fixed;transition:background .3s,padding .3s}
+  .top.solid{background:rgba(13,9,6,.92);backdrop-filter:blur(8px);padding-top:14px;padding-bottom:14px}
+  .top .st{color:#e0cfb8;letter-spacing:.14em}
+  .top .st i{display:inline-block;width:7px;height:7px;border-radius:50%;background:#a8977f;margin-right:8px;vertical-align:1px}
+  .top .st.open i{background:#7fc97a}
+  .sec{padding:clamp(72px,11vw,150px) clamp(20px,4vw,48px);max-width:1320px;margin:0 auto}
+  .lbl{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#e2733a;margin-bottom:18px}
+  .sec h2{font-weight:500;font-size:clamp(40px,6vw,88px);line-height:.96;letter-spacing:-.02em}
+  .lead{margin-top:20px;max-width:46ch;font-size:clamp(16px,1.5vw,19px);line-height:1.55;color:#e0cfb8}
+  .head{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:end;margin-bottom:clamp(40px,6vw,80px)}
+  .cat{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#a8977f;padding-bottom:14px;border-bottom:1px solid rgba(243,233,218,.16);margin:clamp(36px,5vw,64px) 0 8px}
+  .cat:first-of-type{margin-top:0}
+  .items{display:grid;grid-template-columns:repeat(2,1fr);column-gap:clamp(32px,6vw,96px)}
+  .it{padding:20px 0;border-bottom:1px solid rgba(243,233,218,.1)}
+  .it div{display:flex;justify-content:space-between;gap:16px;align-items:baseline;font-size:clamp(19px,1.9vw,24px);letter-spacing:-.01em}
+  .it b{font-weight:500}.it span{color:#e0cfb8;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .it p{margin-top:6px;font-size:15px;line-height:1.5;color:#a8977f;max-width:44ch}
+  .it em{font-style:normal;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#e2733a;margin-left:10px;vertical-align:2px}
+  .fine{margin-top:28px;font-size:13px;line-height:1.6;color:#a8977f;max-width:70ch}
+  .band{position:relative;height:min(72vh,720px);overflow:hidden}
+  .band video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .band::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#0d0906 0,rgba(13,9,6,0) 22%,rgba(13,9,6,0) 70%,#0d0906 100%)}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,6vw,96px)}
+  .two h2{font-size:clamp(38px,5vw,72px)}
+  .two p{font-size:clamp(16px,1.4vw,18px);line-height:1.65;color:#e0cfb8;margin-bottom:18px;max-width:52ch}
+  .facts{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:clamp(48px,7vw,96px);padding-top:28px;border-top:1px solid rgba(243,233,218,.16)}
+  .facts b{display:block;font-weight:400;font-size:clamp(34px,4.4vw,60px);letter-spacing:-.02em;line-height:1}
+  .facts span{display:block;margin-top:10px;font-size:13px;line-height:1.5;color:#a8977f;max-width:24ch}
+  .book{background:#f3e9da;color:#0d0906}
+  .book .lbl{color:#8a3d14}.book .lead{color:#3a2c20}
+  .book .btn{border-color:#0d0906}.book .btn.fill{background:#0d0906;color:#f3e9da}
+  .book .cta{flex-wrap:wrap;margin-top:32px}
+  .tel{display:inline-block;margin-top:28px;font-size:clamp(34px,5vw,68px);letter-spacing:-.02em;font-weight:500}
+  .links a{display:flex;justify-content:space-between;align-items:center;padding:22px 0;border-bottom:1px solid rgba(243,233,218,.16);font-size:clamp(19px,1.9vw,24px)}
+  .links a:first-child{border-top:1px solid rgba(243,233,218,.16)}
+  .links a span{color:#a8977f;transition:transform .25s}.links a:hover span{transform:translateX(6px);color:#e2733a}
+  .hrs{width:100%;border-collapse:collapse;font-size:16px}
+  .hrs td{padding:13px 0;border-bottom:1px solid rgba(243,233,218,.1);color:#e0cfb8}
+  .hrs td:last-child{text-align:right;font-variant-numeric:tabular-nums}
+  .hrs tr.now td{color:#f3e9da}.hrs tr.now td:first-child::after{content:" · hoje";color:#e2733a}
+  address{font-style:normal;font-size:clamp(19px,1.9vw,24px);line-height:1.45;margin-bottom:22px}
+  footer{display:flex;flex-wrap:wrap;gap:16px 32px;justify-content:space-between;padding:32px clamp(20px,4vw,48px);border-top:1px solid rgba(243,233,218,.12);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#a8977f}
+  .rv{opacity:0;transform:translateY(24px);transition:opacity .8s cubic-bezier(.22,1,.36,1),transform .8s cubic-bezier(.22,1,.36,1)}
+  .rv.in{opacity:1;transform:none}
+  @media (max-width:800px){.head,.two,.items{grid-template-columns:1fr}.facts{grid-template-columns:1fr}.top .st{display:none}.band{height:52vh}}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.rv{opacity:1;transform:none;transition:none}}
 </style>
 </head>
 <body>
@@ -37,7 +87,7 @@
     <source src="media/saida-720.mp4" media="(max-width: 800px)" type="video/mp4">
     <source src="media/op-a.mp4" type="video/mp4">
   </video>
-  <div class="top"><b>Casa Borba</b><a href="#menu">Menu</a><a href="#casa">A casa</a><a href="#contactos">Contactos</a><a class="pill" href="#reservar">Reservar</a></div>
+  <nav class="top" id="top" aria-label="Principal"><b>Casa Borba</b><span class="st" id="st"><i></i><span></span></span><a href="#menu">Menu</a><a href="#casa">A casa</a><a href="#contactos">Contactos</a><a class="pill" href="#reservar">Reservar</a></nav>
   <div class="blk on" id="s1">
     <div class="eb">Pizzaria artesanal · Azeitão</div>
     <h1>Casa Borba<br>Pizzaria</h1>
@@ -50,7 +100,84 @@
   </div>
   <button id="again">Rever</button>
 </section>
-<div class="note">Rascunho de trabalho. Vídeo: filmagem real (Pexels, licença livre, 1080p, em câmara lenta). Segue a lógica do site de referência: o filme corre sozinho, o texto muda quando a pizza chega cá fora e há um botão para rever. Tipografia, cores e textos são provisórios até termos o logótipo e as fotos da casa; os botões ainda não levam a lado nenhum.</div>
+<main>
+<section class="sec" id="menu">
+  <div class="head rv">
+    <div><div class="lbl">Menu</div><h2>Poucas pizzas,<br>bem feitas.</h2></div>
+    <p class="lead">Uma carta curta, com massa de fermentação lenta e ingredientes que vêm de Itália todas as semanas.</p>
+  </div>
+  <div id="carta"></div>
+  <p class="fine">Carta e preços a confirmar com a casa antes de publicar.</p>
+</section>
+
+<div class="band" aria-hidden="true">
+  <video id="bv" src="media/margherita.mp4" poster="media/margherita.jpg" muted loop playsinline preload="none"></video>
+</div>
+
+<section class="sec" id="casa">
+  <div class="lbl rv">A casa</div>
+  <div class="two">
+    <h2 class="rv">Uma família,<br>uma massa.</h2>
+    <div class="rv">
+      <p>A Casa Borba é um projecto de família. André Borba abriu a pizzaria com os pais, Leide e Milton, em Outubro de 2022, em Setúbal. Pouco depois mudou-se para Brejos de Azeitão, onde está hoje.</p>
+      <p>A massa é feita à mão todos os dias e fermenta devagar, só com fermentação natural. Por cima vão ingredientes italianos escolhidos, muitos deles com denominação de origem.</p>
+      <p>A sala é pequena. Convém reservar.</p>
+    </div>
+  </div>
+  <div class="facts rv">
+    <div><b>2022</b><span>Ano em que a pizzaria abriu portas.</span></div>
+    <div><b>Todos os dias</b><span>A massa é feita à mão, de fresco.</span></div>
+    <div><b>DOP</b><span>Ingredientes italianos com denominação de origem.</span></div>
+  </div>
+</section>
+
+<div class="book">
+<section class="sec" id="reservar">
+  <div class="two">
+    <div class="rv"><div class="lbl">Reservar e encomendar</div><h2>Guardamos&#8209;lhe<br>uma mesa.</h2></div>
+    <div class="rv">
+      <p class="lead" style="margin-top:0">Ligue-nos ou reserve online. Se preferir comer em casa, as nossas pizzas também chegam por entrega.</p>
+      <a class="tel" href="tel:+351933301266">933 301 266</a>
+      <div class="cta">
+        <a class="btn fill" href="https://www.thefork.pt/restaurante/casa-borba-pizzaria-r800402" target="_blank" rel="noopener">Reservar no TheFork</a>
+        <a class="btn" href="https://www.ubereats.com/pt/store/pizzaria-casa-borba/yIu8Aj46TjOdbmpizgWBhQ" target="_blank" rel="noopener">Pedir no Uber Eats</a>
+      </div>
+    </div>
+  </div>
+</section>
+</div>
+
+<section class="sec" id="avaliacoes">
+  <div class="two">
+    <div class="rv"><div class="lbl">Avaliações</div><h2>Já cá esteve?<br>Conte como correu.</h2></div>
+    <div class="links rv">
+      <a href="https://www.tripadvisor.com/Restaurant_Review-g1190907-d25567468-Reviews-Casa_Borba_Pizzaria-Azeitao_Setubal_District_Alentejo.html" target="_blank" rel="noopener">Avaliações no Tripadvisor <span aria-hidden="true">→</span></a>
+      <a href="https://www.google.com/search?q=Casa+Borba+Pizzaria+Azeit%C3%A3o" target="_blank" rel="noopener">Avaliações no Google <span aria-hidden="true">→</span></a>
+      <a href="https://www.thefork.pt/restaurante/casa-borba-pizzaria-r800402" target="_blank" rel="noopener">Avaliações no TheFork <span aria-hidden="true">→</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="contactos">
+  <div class="two">
+    <div class="rv">
+      <div class="lbl">Contactos</div>
+      <h2>Visite-nos.</h2>
+      <address style="margin-top:28px">Rua de Lisboa 351<br>Brejos de Azeitão<br>2925-563 Azeitão</address>
+      <div class="cta">
+        <a class="btn fill" href="https://www.google.com/maps/search/?api=1&query=Casa+Borba+Pizzaria+Rua+de+Lisboa+351+Brejos+de+Azeit%C3%A3o" target="_blank" rel="noopener">Como chegar</a>
+        <a class="btn" href="tel:+351933301266">Ligar</a>
+      </div>
+    </div>
+    <div class="rv">
+      <div class="cat" style="margin-top:0">Horário</div>
+      <table class="hrs" id="hrs"></table>
+      <p class="fine">Horário a confirmar com a casa antes de publicar.</p>
+    </div>
+  </div>
+</section>
+</main>
+<footer><span>Casa Borba Pizzaria · Azeitão</span><span><a href="https://www.facebook.com/p/Pizzaria-Casa-Borba-100087110450969/" target="_blank" rel="noopener">Facebook</a></span></footer>
 <script>
   var v=document.getElementById('v'),s1=document.getElementById('s1'),s2=document.getElementById('s2'),ag=document.getElementById('again'),at=3.4;
   function stage(two){s1.classList.toggle('on',!two);s2.classList.toggle('on',two)}
@@ -61,6 +188,58 @@
   ag.addEventListener('click',again);
   if(matchMedia('(prefers-reduced-motion:reduce)').matches){v.removeAttribute('autoplay');v.pause();done()}
   setTimeout(function(){if(v.paused&&!v.ended&&v.currentTime===0)done()},4000);
+
+  /* ====== Conteúdo editável ====== */
+  var CARTA=[
+    {cat:'Pizzas',itens:[
+      ['Margueritta da casa','10 €',''],
+      ['Dalla terra','13 €',''],
+      ['Da casa','14 €','Pancetta e alho confitado.'],
+      ['Campana','14 €','Azeite, mozzarella, mozzarella de búfala DOP, tomate confitado e pesto de alecrim.'],
+      ['Coppa','15 €','Molho de tomate biológico, mozzarella, coppa, burrata e Parmigiano de 30 meses.'],
+      ["d'Arrábida",'13 €','Requeijão de ovelha de Azeitão e pesto de alecrim.'],
+      ['Cogumelos e pesto','12 €','','Vegan'],
+      ['Tartufo','18 €','Porcini e trufa de Verão.','Vegan']
+    ]},
+    {cat:'Entradas',itens:[
+      ['Couvert','3 €',''],['Pão de alho','5 €',''],['Provolone grelhado','6 €','']
+    ]},
+    {cat:'Massas',itens:[
+      ['Amatriciana','15 €',''],['Carbonara','15 €','']
+    ]}
+  ];
+  /* 0 = domingo. null = encerrado. Horas em formato 24h. */
+  var HORARIO=[[19,22],[19,23],[19,23],null,[19,23],[19,23],[19,23]];
+  var DIAS=['Domingo','Segunda','Terça','Quarta','Quinta','Sexta','Sábado'];
+
+  document.getElementById('carta').innerHTML=CARTA.map(function(c){
+    return '<div class="cat rv">'+c.cat+'</div><div class="items">'+c.itens.map(function(i){
+      return '<div class="it rv"><div><b>'+i[0]+(i[3]?'<em>'+i[3]+'</em>':'')+'</b><span>'+i[1]+'</span></div>'+(i[2]?'<p>'+i[2]+'</p>':'')+'</div>';
+    }).join('')+'</div>';
+  }).join('');
+
+  var lx=new Date(new Date().toLocaleString('en-US',{timeZone:'Europe/Lisbon'})),d=lx.getDay(),h=lx.getHours()+lx.getMinutes()/60;
+  document.getElementById('hrs').innerHTML=[1,2,3,4,5,6,0].map(function(i){
+    var x=HORARIO[i];return '<tr'+(i===d?' class="now"':'')+'><td>'+DIAS[i]+'</td><td>'+(x?x[0]+'h00 – '+x[1]+'h00':'Encerrado')+'</td></tr>';
+  }).join('');
+  (function(){
+    var st=document.getElementById('st'),t=HORARIO[d],msg;
+    if(t&&h>=t[0]&&h<t[1]){st.classList.add('open');msg='Aberto · fecha às '+t[1]+'h';}
+    else if(t&&h<t[0]){msg='Fechado · abre hoje às '+t[0]+'h';}
+    else{for(var k=1;k<=7;k++){var n=(d+k)%7;if(HORARIO[n]){msg='Fechado · abre '+(k===1?'amanhã':DIAS[n].toLowerCase())+' às '+HORARIO[n][0]+'h';break;}}}
+    st.lastChild.textContent=msg;
+  })();
+
+  var top_=document.getElementById('top');
+  function onS(){top_.classList.toggle('solid',scrollY>innerHeight*.7)}
+  addEventListener('scroll',onS,{passive:true});onS();
+
+  var rm=matchMedia('(prefers-reduced-motion:reduce)').matches,bv=document.getElementById('bv');
+  if('IntersectionObserver' in window&&!rm){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.15});
+    document.querySelectorAll('.rv').forEach(function(e){io.observe(e)});
+    new IntersectionObserver(function(es){es.forEach(function(e){e.isIntersecting?bv.play():bv.pause()})},{threshold:.2}).observe(bv);
+  }else{document.querySelectorAll('.rv').forEach(function(e){e.classList.add('in')})}
 </script>
 </body>
 </html>
