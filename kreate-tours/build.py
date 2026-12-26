@@ -4,6 +4,7 @@
 Uso:  python3 build.py
 O site "normal" é o index.html + pastas img/ e fonts/ (mais leve, ideal para alojar).
 O ficheiro único serve para enviar por mensagem ou abrir em qualquer lado sem internet.
+Leva o filme do topo embutido; os filmes de cada viagem ficam de fora (mostra as fotografias).
 """
 import base64
 import json

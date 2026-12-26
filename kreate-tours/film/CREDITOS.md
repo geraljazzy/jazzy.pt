@@ -1,21 +1,31 @@
-# Filme do hero — fontes
+# Filmes do site — fontes
 
-`img/hero.mp4` (24 s, 1440×810, 30 fps, sem som, loop perfeito) é montado por `render.py`
-a partir de fotografias reais com movimento de câmara e passagem enevoada. Não é filmagem.
+Todos os vídeos são filmagens reais do banco Mixkit (licença Mixkit Stock Video Free:
+uso comercial permitido, sem atribuição obrigatória). Nenhuma imagem é gerada.
 
-Fotografias: Unsplash (licença Unsplash, uso comercial permitido, sem atribuição obrigatória).
-Descarregar com `https://images.unsplash.com/photo-<ID>?auto=format&w=2800&q=85&fm=jpg`:
+`montar.py` junta 3 planos de 4 s por viagem (`img/v/<id>.mp4`, loop de 12 s), tira os
+fotogramas usados como fotografias (`img/<id>-1..3.webp`) e monta o filme do topo
+(`img/hero.mp4`, 6 planos, loop de 24 s).
 
-| Ordem | Destino | ID |
-| --- | --- | --- |
-| 1 | Maldivas | 1514282401047-d79a71a590e8 |
-| 2 | Santorini | 1570077188670-e3a8d69ac5ff |
-| 3 | Quioto | 1493976040374-85c8e12f0c0e |
-| 4 | Egito | 1539650116574-8efeb43e2750 |
-| 5 | Tanzânia | 1516426122078-c23e76319801 |
-| 6 | Islândia | 1476610182048-b716b8518aae |
+Descarregar cada clip de `https://assets.mixkit.co/videos/<ID>/<ID>-1080.mp4`
+(ou `-720.mp4` quando não existir 1080) para uma pasta, como `<ID>.mp4`.
 
-Miniaturas: 1573843981267-be1999ff37cd, 1542640244-7e672d6cef4e, 1523805009345-7448845a9e53.
+| Viagem | Clips (ID Mixkit) |
+| --- | --- |
+| Tailândia | 7060, 11302, 11046 |
+| Maldivas | 2890, 2883, 1577 |
+| Japão | 30148, 4403, 30141 |
+| Bali | 16132, 16131, 12992 |
+| Marrocos | 26822, 4149, 7320 |
+| Tanzânia | 11343, 11087, 11165 |
+| Nova Iorque | 30544, 4442, 30396 |
+| Itália | 27945, 11039, 4161 |
+| Islândia | 48407, 8086, 26939 |
+| Grécia | 30380, 31651, 30375 |
+| Dubai | 31005, 28602, 31033 |
+| Egito | 45403, 45393, 45397 |
 
-Reconstruir: `python3 render.py <pasta-das-fotos> hero.mp4`, depois reduzir para 1440×810 (crf 28).
-Para trocar por filmagens próprias: substituir `img/hero.mp4` por um vídeo de 24 s com 6 planos de 4 s.
+Topo: 2890, 30380, 30148, 45403, 11343, 48407.
+
+Reconstruir: `python3 montar.py <pasta-dos-clips> ../img`
+Para usar filmagens próprias da agência: trocar os ficheiros em `img/v/` (12 s, 3 planos de 4 s).

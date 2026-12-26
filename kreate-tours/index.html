@@ -612,6 +612,14 @@ html.co-on .wa{opacity:0;pointer-events:none}
 .bp-rt .i{color:var(--orange)}
 .menu nav a:hover{color:var(--orange)}
 
+/* filmes das viagens */
+.tv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .6s;pointer-events:none}
+.tv.on{opacity:1}
+.card .tv{z-index:-2;transition:opacity .6s,transform 1.2s var(--out)}
+.card:hover .tv{transform:scale(1.07)}
+.d-th button::after{content:'';position:absolute;left:10px;bottom:10px;width:26px;height:26px;border-radius:50%;background:rgba(255,255,255,.92) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 7l9 5-9 5z' fill='%2323271a'/%3E%3C/svg%3E") center/16px no-repeat;transition:opacity .3s}
+.d-th button.sel::after{opacity:0}
+
 /* hero film */
 .hv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#b9ab8c center/cover no-repeat;pointer-events:none}
 .slides .tint{background:linear-gradient(180deg,rgba(30,36,14,.6) 0%,rgba(30,36,14,.3) 28%,rgba(30,36,14,.12) 58%,rgba(30,36,14,.04) 100%)}
@@ -973,18 +981,17 @@ const CTA_BG = 'hero2';
 const TRIPS = [
   { id: 'tailandia', nome: 'Tailândia', local: 'Banguecoque & Phuket', cod: 'BKK', dias: 10, preco: 1690, nota: 4.9, lat: 13.75, lon: 100.5,
     vibes: ['cultura', 'praia'], g: ['#f2a36b', '#8a5a78'],
-    img: 'tailandia-1',
-    gal: ['tailandia-2', 'tailandia-3', 'tailandia-4'],
+    img: 'tailandia-1', gal: ['tailandia-2', 'tailandia-3'],
     desc: 'Começa em Banguecoque, entre o Grande Palácio, o Wat Arun ao pôr do sol e a comida de rua de Chinatown, com jantar num terraço de teca sobre o rio. Depois voas para Phuket: águas mornas, ilhas Phi Phi de barco e dias sem relógio.',
     rota: [['Dias 1–2', 'Lisboa → Banguecoque', 'Chegada, transfer privado e primeiro pôr do sol no rio Chao Phraya.'], ['Dias 3–4', 'Templos e mercados', 'Grande Palácio, Wat Pho, Wat Arun e o mercado flutuante de Damnoen Saduak.'], ['Dias 5–8', 'Phuket', 'Voo interno, resort junto ao mar e dia de barco às ilhas Phi Phi.'], ['Dias 9–10', 'Regresso', 'Última manhã de praia e voo de regresso a Lisboa.']],
     top: ['Jantar num terraço de teca sobre o rio', 'Passeio de tuk-tuk noturno com guia local', 'Dia de barco privado às ilhas Phi Phi'] },
   { id: 'maldivas', nome: 'Maldivas', local: 'Atol de Ari', cod: 'MLE', dias: 8, preco: 2190, nota: 5.0, lat: 3.9, lon: 72.9,
-    vibes: ['praia', 'romance'], g: ['#58c3c9', '#2b6f9c'], img: 'maldivas-1', gal: ['maldivas-2', 'maldivas-3', 'maldivas-4'],
+    vibes: ['praia', 'romance'], g: ['#58c3c9', '#2b6f9c'], img: 'maldivas-1', gal: ['maldivas-2', 'maldivas-3'],
     desc: 'Sete noites numa villa sobre a água, com o Índico a entrar pela janela. Snorkeling com mantas, jantar na areia à luz de tochas e a sensação rara de não ter de ir a lado nenhum.',
     rota: [['Dia 1', 'Lisboa → Malé', 'Voo com uma escala e transfer de hidroavião até ao resort.'], ['Dias 2–4', 'Ritmo de ilha', 'Villa sobre a água, pequeno-almoço flutuante e recife de coral à porta.'], ['Dias 5–7', 'Mar aberto', 'Saída de snorkeling com mantas e cruzeiro ao pôr do sol com golfinhos.'], ['Dia 8', 'Regresso', 'Hidroavião para Malé e voo para Lisboa.']],
     top: ['Villa sobre a água com acesso direto ao mar', 'Jantar privado na praia', 'Snorkeling guiado com mantas'] },
   { id: 'japao', nome: 'Japão', local: 'Tóquio, Quioto & Osaka', cod: 'HND', dias: 12, preco: 3290, nota: 4.9, lat: 35.68, lon: 139.7,
-    vibes: ['cultura', 'cidade'], g: ['#f29fb1', '#5b4a78'], img: 'japao-1', gal: ['japao-2', 'japao-3', 'japao-4'],
+    vibes: ['cultura', 'cidade'], g: ['#f29fb1', '#5b4a78'], img: 'japao-1', gal: ['japao-2', 'japao-3'],
     desc: 'Do néon de Shibuya ao silêncio dos templos de Quioto. Viajas de comboio-bala, dormes uma noite num ryokan com onsen e provas o melhor ramen da tua vida em Osaka.',
     rota: [['Dias 1–4', 'Tóquio', 'Shibuya, Asakusa, mercado de Tsukiji e um dia livre para te perderes.'], ['Dias 5–6', 'Hakone', 'Ryokan tradicional, banhos termais e vista para o monte Fuji.'], ['Dias 7–10', 'Quioto', 'Fushimi Inari ao amanhecer, floresta de bambu e cerimónia do chá.'], ['Dias 11–12', 'Osaka → Lisboa', 'Dotonbori à noite e voo de regresso.']],
     top: ['Japan Rail Pass incluído', 'Noite em ryokan com onsen privado', 'Cerimónia do chá com mestre em Quioto'] },
@@ -994,43 +1001,43 @@ const TRIPS = [
     rota: [['Dias 1–2', 'Lisboa → Bali', 'Chegada a Denpasar e transfer para Ubud.'], ['Dias 3–6', 'Ubud', 'Arrozais de Tegalalang, templo de Tirta Empul e aula de cozinha balinesa.'], ['Dias 7–10', 'Uluwatu', 'Praias escondidas, beach clubs e dança kecak ao pôr do sol.'], ['Dia 11', 'Regresso', 'Voo de regresso a Lisboa.']],
     top: ['Villa com piscina privada em Ubud', 'Nascer do sol no monte Batur', 'Massagem balinesa de boas-vindas'] },
   { id: 'marrocos', nome: 'Marrocos', local: 'Marraquexe & Deserto', cod: 'RAK', dias: 6, preco: 790, nota: 4.7, lat: 31.63, lon: -8.0,
-    vibes: ['aventura', 'cultura'], g: ['#eaa35c', '#a04c3c'], img: 'marrocos-1', gal: ['marrocos-2'],
+    vibes: ['aventura', 'cultura'], g: ['#eaa35c', '#a04c3c'], img: 'marrocos-1', gal: ['marrocos-2', 'marrocos-3'],
     desc: 'A menos de duas horas de Lisboa, outro mundo. Riads com pátios de azulejo, o caos perfumado dos souks e uma noite num acampamento de luxo sob as estrelas do deserto.',
     rota: [['Dias 1–2', 'Marraquexe', 'Riad na medina, praça Jemaa el-Fna e jardins Majorelle.'], ['Dia 3', 'Atlas', 'Travessia das montanhas e kasbah de Aït Benhaddou.'], ['Dia 4', 'Deserto', 'Passeio de camelo ao pôr do sol e noite em acampamento de luxo.'], ['Dias 5–6', 'Regresso', 'Regresso a Marraquexe, hammam tradicional e voo.']],
     top: ['Riad boutique na medina', 'Noite no deserto em tenda de luxo', 'Jantar marroquino com música ao vivo'] },
   { id: 'tanzania', nome: 'Tanzânia', local: 'Serengeti & Zanzibar', cod: 'JRO', dias: 10, preco: 3450, nota: 5.0, lat: -3.0, lon: 35.2,
-    vibes: ['aventura', 'natureza'], g: ['#e9b15a', '#7a4a2c'], img: 'tanzania-1', gal: ['tanzania-2', 'tanzania-3', 'tanzania-4'],
+    vibes: ['aventura', 'natureza'], g: ['#e9b15a', '#7a4a2c'], img: 'tanzania-1', gal: ['tanzania-2', 'tanzania-3'],
     desc: 'Cinco dias de safari entre o Serengeti e a cratera de Ngorongoro, com guia privado e lodges no meio da savana. Depois, Zanzibar: areia branca, especiarias e o Índico turquesa.',
     rota: [['Dias 1–2', 'Lisboa → Arusha', 'Chegada e primeira noite com vista para o Kilimanjaro.'], ['Dias 3–6', 'Safari', 'Serengeti e Ngorongoro em jipe privado, em busca dos Big Five.'], ['Dias 7–9', 'Zanzibar', 'Voo interno, Stone Town e praias de Nungwi.'], ['Dia 10', 'Regresso', 'Voo de regresso a Lisboa.']],
     top: ['Jipe 4×4 privado com guia', 'Lodges dentro do parque', 'Final de viagem nas praias de Zanzibar'] },
   { id: 'nova-iorque', nome: 'Nova Iorque', local: 'Manhattan & Brooklyn', cod: 'JFK', dias: 6, preco: 1290, nota: 4.8, lat: 40.7, lon: -74.0,
-    vibes: ['cidade', 'cultura'], g: ['#8fa7c9', '#3a3f63'], img: 'nova-iorque-1', gal: ['nova-iorque-2', 'nova-iorque-3', 'nova-iorque-4'],
+    vibes: ['cidade', 'cultura'], g: ['#8fa7c9', '#3a3f63'], img: 'nova-iorque-1', gal: ['nova-iorque-2', 'nova-iorque-3'],
     desc: 'A cidade que já conheces dos filmes, vivida por dentro. Hotel em Midtown, subida ao Top of the Rock ao pôr do sol, um musical na Broadway e brunch em Williamsburg.',
     rota: [['Dia 1', 'Lisboa → Nova Iorque', 'Voo direto e primeira noite em Times Square.'], ['Dias 2–3', 'Manhattan', 'Central Park, MoMA, High Line e Top of the Rock.'], ['Dias 4–5', 'Brooklyn e Broadway', 'Ponte de Brooklyn a pé, DUMBO e noite de musical.'], ['Dia 6', 'Regresso', 'Últimas compras e voo de regresso.']],
     top: ['Voo direto desde Lisboa', 'Bilhetes para um musical da Broadway', 'CityPASS com 5 atrações'] },
-  { id: 'brasil', nome: 'Brasil', local: 'Rio de Janeiro & Búzios', cod: 'GIG', dias: 9, preco: 1590, nota: 4.7, lat: -22.9, lon: -43.2,
-    vibes: ['praia', 'cidade'], g: ['#6fc3a5', '#2a6a8a'], img: 'brasil-1', gal: ['brasil-2'],
-    desc: 'O Rio como deve ser: Cristo Redentor ao amanhecer, Pão de Açúcar ao pôr do sol e Ipanema entre os dois. Depois, três dias em Búzios, de praia em praia.',
-    rota: [['Dias 1–2', 'Lisboa → Rio', 'Chegada e hotel em frente à praia de Copacabana.'], ['Dias 3–5', 'Rio de Janeiro', 'Corcovado, Pão de Açúcar, Santa Teresa e noite de samba na Lapa.'], ['Dias 6–8', 'Búzios', 'Pousada de charme e passeio de escuna por 12 praias.'], ['Dia 9', 'Regresso', 'Voo de regresso a Lisboa.']],
-    top: ['Hotel de frente para o mar', 'Corcovado sem filas, ao amanhecer', 'Passeio de escuna em Búzios'] },
+  { id: 'italia', nome: 'Itália', local: 'Roma, Florença & Veneza', cod: 'FCO', dias: 8, preco: 1290, nota: 4.8, lat: 41.9, lon: 12.5,
+    vibes: ['cultura', 'cidade', 'romance'], g: ['#d9a877', '#7a4a3a'], img: 'italia-1', gal: ['italia-2', 'italia-3'],
+    desc: 'Três cidades, três ritmos. O Coliseu ao fim da tarde em Roma, a cúpula de Brunelleschi sobre os telhados de Florença e, para acabar, Veneza vista da água, de canal em canal.',
+    rota: [['Dias 1–3', 'Roma', 'Coliseu, Fórum, Vaticano e jantar em Trastevere.'], ['Dias 4–5', 'Florença', 'Comboio de alta velocidade, Duomo, Uffizi e um dia na Toscana.'], ['Dias 6–7', 'Veneza', 'Praça de São Marcos, Grande Canal e ilhas de Murano e Burano.'], ['Dia 8', 'Regresso', 'Voo de regresso a Lisboa.']],
+    top: ['Comboios de alta velocidade incluídos', 'Entrada no Coliseu e no Vaticano sem filas', 'Hotéis no centro histórico'] },
   { id: 'islandia', nome: 'Islândia', local: 'Reiquiavique & Costa Sul', cod: 'KEF', dias: 6, preco: 1490, nota: 4.9, lat: 64.1, lon: -21.9,
     vibes: ['natureza', 'aventura'], g: ['#7fc7c4', '#33466e'], img: 'islandia-1', gal: ['islandia-2', 'islandia-3'],
     desc: 'Cascatas que se ouvem a quilómetros, praias de areia negra e, com sorte, auroras boreais por cima da cabeça. Uma road trip guiada pelo sul da ilha, com banho na Blue Lagoon.',
     rota: [['Dia 1', 'Lisboa → Reiquiavique', 'Chegada e fim de tarde na Blue Lagoon.'], ['Dias 2–3', 'Círculo Dourado', 'Þingvellir, Geysir e a cascata de Gullfoss.'], ['Dias 4–5', 'Costa Sul', 'Seljalandsfoss, praia de Reynisfjara e lagoa glaciar de Jökulsárlón.'], ['Dia 6', 'Regresso', 'Manhã livre em Reiquiavique e voo.']],
     top: ['Entrada na Blue Lagoon incluída', 'Caça às auroras com guia', 'Caminhada sobre glaciar'] },
-  { id: 'grecia', nome: 'Grécia', local: 'Atenas & Santorini', cod: 'JTR', dias: 7, preco: 1190, nota: 4.8, lat: 36.4, lon: 25.4,
-    vibes: ['romance', 'praia', 'cultura'], g: ['#7db4e6', '#35588f'], img: 'grecia-1', gal: ['grecia-2', 'grecia-3', 'grecia-4'],
-    desc: 'Dois dias de história em Atenas, com a Acrópole iluminada à noite, e depois Santorini: casas brancas, cúpulas azuis e o pôr do sol de Oia visto do teu terraço.',
-    rota: [['Dias 1–2', 'Atenas', 'Acrópole, Plaka e jantar com vista para o Pártenon.'], ['Dias 3–6', 'Santorini', 'Ferry rápido, hotel na caldeira, cruzeiro de catamarã e prova de vinhos.'], ['Dia 7', 'Regresso', 'Voo de regresso a Lisboa.']],
-    top: ['Suite com vista para a caldeira', 'Cruzeiro de catamarã ao pôr do sol', 'Visita guiada à Acrópole'] },
-  { id: 'peru', nome: 'Peru', local: 'Cusco & Machu Picchu', cod: 'CUZ', dias: 11, preco: 2790, nota: 4.9, lat: -13.5, lon: -72.0,
-    vibes: ['aventura', 'cultura', 'natureza'], g: ['#9bbf6a', '#4d5a3a'], img: 'peru-1', gal: ['peru-2', 'peru-3'],
-    desc: 'Dos sabores de Lima às pedras de Machu Picchu. Atravessas o Vale Sagrado, sobes de comboio panorâmico até à cidade perdida dos Incas e vês a Montanha Arco-Íris com os teus olhos.',
-    rota: [['Dias 1–2', 'Lisboa → Lima', 'Chegada e jantar num dos melhores restaurantes da América do Sul.'], ['Dias 3–5', 'Cusco e Vale Sagrado', 'Aclimatização, Pisac, Ollantaytambo e mercados andinos.'], ['Dias 6–7', 'Machu Picchu', 'Comboio panorâmico e visita guiada ao nascer do sol.'], ['Dias 8–11', 'Montanha Arco-Íris', 'Dia de trekking, descanso em Cusco e regresso.']],
-    top: ['Comboio panorâmico Vistadome', 'Entrada em Machu Picchu ao amanhecer', 'Guia em português durante toda a viagem'] },
+  { id: 'grecia', nome: 'Grécia', local: 'Atenas & Milos', cod: 'ATH', dias: 7, preco: 1190, nota: 4.8, lat: 36.72, lon: 24.45,
+    vibes: ['romance', 'praia', 'cultura'], g: ['#7db4e6', '#35588f'], img: 'grecia-1', gal: ['grecia-2', 'grecia-3'],
+    desc: 'Dois dias de história em Atenas, com a Acrópole iluminada à noite, e depois Milos: aldeias de pescadores com portas coloridas, a rocha branca de Sarakiniko e enseadas de água turquesa só acessíveis de barco.',
+    rota: [['Dias 1–2', 'Atenas', 'Acrópole, Plaka e jantar com vista para o Pártenon.'], ['Dias 3–6', 'Milos', 'Ferry rápido, hotel junto ao mar, volta à ilha de veleiro e pôr do sol em Plaka.'], ['Dia 7', 'Regresso', 'Voo de regresso a Lisboa.']],
+    top: ['Volta à ilha de veleiro com almoço', 'Hotel junto ao mar em Milos', 'Visita guiada à Acrópole'] },
+  { id: 'dubai', nome: 'Dubai', local: 'Dubai & Deserto', cod: 'DXB', dias: 6, preco: 1390, nota: 4.7, lat: 25.2, lon: 55.3,
+    vibes: ['cidade', 'praia', 'aventura'], g: ['#e3c08f', '#5a6f8f'], img: 'dubai-1', gal: ['dubai-2', 'dubai-3'],
+    desc: 'A cidade que não se parece com nenhuma outra. Sobes ao Burj Khalifa ao pôr do sol, perdes-te nos souks da cidade velha e passas uma noite no deserto, com jantar sob as estrelas.',
+    rota: [['Dia 1', 'Lisboa → Dubai', 'Chegada e fim de tarde na marina.'], ['Dias 2–3', 'Dubai', 'Burj Khalifa, Dubai Mall, cidade velha e travessia do Creek de abra.'], ['Dia 4', 'Deserto', 'Safari nas dunas em 4x4 e jantar num acampamento beduíno.'], ['Dias 5–6', 'Praia e regresso', 'Dia livre em Jumeirah e voo de regresso.']],
+    top: ['Subida ao Burj Khalifa incluída', 'Safari no deserto com jantar', 'Hotel com praia privada'] },
   { id: 'egito', nome: 'Egito', local: 'Cairo & Cruzeiro no Nilo', cod: 'CAI', dias: 8, preco: 1390, nota: 4.8, lat: 30.04, lon: 31.24,
     vibes: ['cultura', 'aventura'], g: ['#e2b877', '#8a5a3a'],
-    img: 'egito-1', gal: ['egito-2', 'egito-3', 'egito-4'],
+    img: 'egito-1', gal: ['egito-2', 'egito-3'],
     desc: 'Cinco mil anos de história em oito dias. Começas frente a frente com as pirâmides de Gizé e a Esfinge e depois embarcas num cruzeiro pelo Nilo, de Luxor a Assuão, com um templo em cada paragem.',
     rota: [['Dias 1–2', 'Cairo', 'Pirâmides de Gizé, Esfinge e Grande Museu Egípcio.'], ['Dias 3–4', 'Luxor', 'Voo interno, Vale dos Reis e templo de Karnak.'], ['Dias 5–7', 'Cruzeiro no Nilo', 'Edfu, Kom Ombo e chegada a Assuão sem sair de bordo.'], ['Dia 8', 'Regresso', 'Voo de regresso a Lisboa.']],
     top: ['Cruzeiro de 4 noites em pensão completa', 'Egiptólogo a falar português', 'Entrada no interior de uma pirâmide'] }
@@ -1046,7 +1053,7 @@ const REVIEWS = [
   { n: 'Tiago F.', t: 'japao', r: 5, x: 'Reservei online numa noite e em 12 dias não tive de me preocupar com nada. O ryokan em Hakone é inesquecível.', c: '#5b6f9c' },
   { n: 'Inês R.', t: 'egito', r: 5, x: 'Fomos em família e os miúdos ainda falam das pirâmides. Processo simples e sempre alguém disponível no WhatsApp.', c: '#4d8f7a' },
   { n: 'Ricardo M.', t: 'tanzania', r: 5, x: 'O safari superou tudo o que imaginava. O guia sabia exatamente onde encontrar os leões ao amanhecer.', c: '#b08a3e' },
-  { n: 'Sofia A.', t: 'grecia', r: 4, x: 'Santorini é ainda mais bonito ao vivo. O hotel na caldeira valeu cada cêntimo. Só mudava o horário do ferry.', c: '#8d6a9c' },
+  { n: 'Sofia A.', t: 'grecia', r: 4, x: 'Milos é ainda mais bonita ao vivo. A volta à ilha de veleiro valeu cada cêntimo. Só mudava o horário do ferry.', c: '#8d6a9c' },
   { n: 'João P.', t: 'marrocos', r: 5, x: 'Uma escapadinha de seis dias que pareceu um mês. A noite no deserto, sob aquele céu, não se explica.', c: '#b5604a' }
 ];
 
@@ -1071,6 +1078,17 @@ const fromIso = s => { const [y, m, d] = s.split('-').map(Number); return new Da
 const TODAY = day0(new Date());
 const byId = Object.fromEntries(TRIPS.map(t => [t.id, t]));
 const grad = t => `linear-gradient(160deg,${t.g[0]},${t.g[1]})`;
+const tvSrc = t => EMB['v-' + t.id] || 'img/v/' + t.id + '.mp4';
+const tvHTML = t => `<video class="tv" muted loop playsinline preload="none" data-src="${tvSrc(t)}" aria-hidden="true" tabindex="-1"></video>`;
+function tvPlay(v, at) {
+  if (!v || reduced) return;
+  if (!v.src) v.src = v.dataset.src;
+  if (at != null) { const go = () => { v.currentTime = at; }; if (v.readyState) go(); else v.addEventListener('loadedmetadata', go, { once: true }); }
+  const show = () => v.classList.add('on');
+  if (v.readyState > 2) show(); else v.addEventListener('playing', show, { once: true });
+  const p = v.play(); if (p) p.catch(() => {});
+}
+function tvStop(v) { if (!v) return; v.classList.remove('on'); v.pause(); }
 const bg = (t, w) => t.img ? `url('${img(t.img, w)}')` : 'none';
 const store = { get(k, d) { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} } };
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -1330,17 +1348,30 @@ document.addEventListener('click', e => {
 const favs = new Set(store.get('kt_fav', []));
 const stars = (n, cls = '') => `<div class="stars ${cls}">${Array.from({ length: 5 }, (_, i) => `<svg class="i f ${i < Math.round(n) ? '' : 'off'}"><use href="#i-star"/></svg>`).join('')}`;
 const cardHTML = t => `<article class="card" data-id="${t.id}" tabindex="0" role="button" aria-label="${t.nome}, ${t.local}, ${t.dias} dias, desde ${eur(t.preco)}" style="background:${grad(t)}">
-  <div class="card-ph" style="background-image:${bg(t, 700)}"></div>
+  <div class="card-ph" style="background-image:${bg(t, 700)}"></div>${tvHTML(t)}
   <span class="price">${eur(t.preco)}<i> /pessoa</i></span>
   <button class="heart ${favs.has(t.id) ? 'on' : ''}" data-fav="${t.id}" aria-label="Guardar ${t.nome} nos favoritos" aria-pressed="${favs.has(t.id)}">${ic('heart')}</button>
   <div class="card-tx"><h3>${t.nome}</h3><p>${ic('pin')}${t.local} · ${t.dias} dias</p>${stars(t.nota)}<b>${t.nota.toFixed(1).replace('.', ',')}</b></div></div>
 </article>`;
 const grid = $('#grid'), chips = $('#chips');
+/* o filme da viagem corre ao passar o rato; em ecrãs táteis, no cartão mais visível */
+const touchOnly = matchMedia('(hover: none)').matches;
+let cardNow = null;
+const cardPlay = c => { if (cardNow === c) return; if (cardNow) tvStop($('.tv', cardNow)); cardNow = c; if (c) tvPlay($('.tv', c)); };
+grid.addEventListener('pointerover', e => { if (touchOnly) return; const c = e.target.closest('.card'); if (c) cardPlay(c); });
+grid.addEventListener('pointerleave', () => { if (!touchOnly) cardPlay(null); });
+const seen = new Map();
+const cardVIO = new IntersectionObserver(es => {
+  es.forEach(e => seen.set(e.target, e.intersectionRatio));
+  let best = null, r = .7;
+  seen.forEach((v, c) => { if (c.isConnected && v > r) { r = v; best = c; } });
+  cardPlay(best);
+}, { threshold: [0, .5, .7, .85, 1] });
 let vibe = 'todas', showAll = false;
 const cardIO = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); cardIO.unobserve(e.target); } }), { threshold: .12 });
 function watchCards(root) {
   const cols = getComputedStyle(root).gridTemplateColumns.split(' ').length || 4;
-  $$('.card', root).forEach((c, i) => { c.style.transitionDelay = (i % cols) * 90 + 'ms'; cardIO.observe(c); c.addEventListener('transitionend', () => c.style.transitionDelay = '', { once: true }); });
+  $$('.card', root).forEach((c, i) => { if (touchOnly) cardVIO.observe(c); c.style.transitionDelay = (i % cols) * 90 + 'ms'; cardIO.observe(c); c.addEventListener('transitionend', () => c.style.transitionDelay = '', { once: true }); });
 }
 function renderGrid() {
   let list = TRIPS.filter(t => vibe === 'todas' || t.vibes.includes(vibe));
@@ -1384,9 +1415,9 @@ function detailHTML(t) {
   return `<nav class="crumb d-rise" style="--n:0" aria-label="Navegação"><a class="ul" href="#home">Início</a>${ic('chev')}<a class="ul" href="#viagens">Viagens</a>${ic('chev')}<a class="ul" href="#mapa">Mapa-mundo</a>${ic('chev')}<span>${t.nome}, ${t.local}</span></nav>
   <div class="d-cols">
     <div>
-      <div class="d-main" id="dMain" style="background:${grad(t)}">${t.img ? `<i style="background-image:url('${img(t.img, 700)}')"></i><i id="dMainHi" style="background-image:url('${img(t.img, 1400)}')"></i>` : ''}
+      <div class="d-main" id="dMain" style="background:${grad(t)}">${t.img ? `<i style="background-image:url('${img(t.img, 700)}')"></i><i id="dMainHi" style="background-image:url('${img(t.img, 1400)}')"></i>` : ''}${tvHTML(t)}
         <button class="heart ${favs.has(t.id) ? 'on' : ''}" data-fav="${t.id}" aria-label="Guardar nos favoritos" aria-pressed="${favs.has(t.id)}">${ic('heart')}</button></div>
-      ${gal.length > 1 ? `<div class="d-th d-rise" style="--n:2">${gal.slice(1, 4).map((g, i) => `<button data-g="${g}" style="background-image:url('${img(g, 500)}')" aria-label="Ver fotografia ${i + 2}"></button>`).join('')}</div>` : ''}
+      <div class="d-th d-rise" style="--n:2">${gal.map((g, i) => `<button data-seg="${i}" class="${i ? '' : 'sel'}" style="background-image:url('${img(g, 500)}')" aria-label="Ver parte ${i + 1} do filme"></button>`).join('')}</div>
     </div>
     <div>
       <h2 class="d-name d-rise" style="--n:1">${t.nome}</h2>
@@ -1432,6 +1463,7 @@ function openDetail(id, fromEl, fromPop) {
   detailId = id;
   if (wasOpen) { detail.classList.remove('on'); void detail.offsetWidth; }
   dIn.innerHTML = detailHTML(t); delete dIn.dataset.main;
+  setTimeout(() => { if (detailId === t.id) tvPlay($('.tv', dIn)); }, 950);
   detail.scrollTop = 0;
   detail.classList.add('on'); detail.setAttribute('aria-hidden', 'false');
   setPop(null); relock(); navState(); heroPlay(); syncPax();
@@ -1454,6 +1486,7 @@ function openDetail(id, fromEl, fromPop) {
   }
 }
 function closeDetail(fromPop) {
+  tvStop($('.tv', dIn));
   if (!detail.classList.contains('on')) return;
   cancelAnimationFrame(flyRaf); fly.style.display = 'none';
   detail.classList.remove('on'); detail.setAttribute('aria-hidden', 'true');
@@ -1462,16 +1495,14 @@ function closeDetail(fromPop) {
 }
 addEventListener('popstate', e => { if (backing) { backing = false; return; } if (co.classList.contains('on')) closeCo(); if (e.state && e.state.d) openDetail(e.state.d, null, true); else closeDetail(true); });
 if (history.state && history.state.d) history.replaceState(null, '');
+dIn.addEventListener('timeupdate', e => {
+  if (!e.target.classList.contains('tv')) return;
+  const k = Math.floor(((e.target.currentTime + .4) % 12) / 4);
+  $$('.d-th button', dIn).forEach((b, i) => b.classList.toggle('sel', i === k));
+}, true);
 dIn.addEventListener('click', e => {
   const th = e.target.closest('.d-th button');
-  if (th) {
-    const hi = $('#dMainHi'), lo = hi && hi.previousElementSibling, g = th.dataset.g, old = dIn.dataset.main || byId[detailId].img;
-    if (!hi) return;
-    hi.style.opacity = 0; lo.style.opacity = 0;
-    setTimeout(() => { lo.style.backgroundImage = `url('${img(g, 700)}')`; hi.style.backgroundImage = `url('${img(g, 1400)}')`; hi.style.opacity = lo.style.opacity = 1; }, 300);
-    dIn.dataset.main = g; th.dataset.g = old; th.style.backgroundImage = `url('${img(old, 500)}')`;
-    return;
-  }
+  if (th) { tvPlay($('.tv', dIn), +th.dataset.seg * 4 + .05); return; }
   if (e.target.closest('#bookNow')) { openCo(detailId); return; }
   const lb = e.target.closest('.book-d label'); if (lb && lb.querySelector('input')) { try { lb.querySelector('input').showPicker(); } catch (_) {} }
 });
@@ -1600,7 +1631,7 @@ pinsEl.innerHTML = `<span class="home" style="left:${LIS[0] / MW * 100}%;top:${L
 }).join('');
 $('#dl').innerHTML = TRIPS.map(t => `<button data-pin="${t.id}"><span><small>${t.cod}</small>${t.nome}</span><em>${eur(t.preco)}</em></button>`).join('');
 function offerHTML(t) {
-  return `<div class="of-ph" style="background:${grad(t)}"><i style="background-image:${bg(t, 700)}"></i><button class="of-back" data-back aria-label="Voltar à lista de destinos">${ic('chev')}</button><span class="of-code">LIS ${ic('plane', 'f')} ${t.cod}</span></div>
+  return `<div class="of-ph" style="background:${grad(t)}"><i style="background-image:${bg(t, 700)}"></i>${tvHTML(t)}<button class="of-back" data-back aria-label="Voltar à lista de destinos">${ic('chev')}</button><span class="of-code">LIS ${ic('plane', 'f')} ${t.cod}</span></div>
   <div class="of-t"><div><h3>${t.nome}</h3></div><div><small>desde</small><b>${eur(t.preco)}</b></div></div>
   <div class="of-m"><span>${ic('pin')}${t.local}</span><span>${ic('clock')}${t.dias} dias</span><span>${ic('star', 'f')}${t.nota.toFixed(1).replace('.', ',')}</span></div>
   <p class="of-d">${t.desc}</p>
@@ -1612,7 +1643,7 @@ function mapSelect(id) {
   $$('.pin', pinsEl).forEach(p => p.classList.toggle('act', p.dataset.pin === id));
   if (!id) { pvOffer.classList.remove('on'); pvList.classList.add('on'); arcA.setAttribute('d', ''); plane.style.opacity = 0; return; }
   const t = byId[id];
-  pvOffer.innerHTML = offerHTML(t);
+  pvOffer.innerHTML = offerHTML(t); tvPlay($('.tv', pvOffer));
   pvList.classList.remove('on'); pvOffer.classList.add('on');
   arcA.setAttribute('d', arcD[id]);
   const len = arcA.getTotalLength(), sc = clamp(760 / globe.clientWidth, 1, 2.4);
