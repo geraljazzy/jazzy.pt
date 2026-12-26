@@ -1100,6 +1100,7 @@ $('#yr').textContent = new Date().getFullYear();
 $('#rnavt').textContent = CONFIG.rnavt;
 $('#demoNote').textContent = CONFIG.demo ? 'Versão de demonstração — viagens, preços e reviews ilustrativos' : '';
 $('#coDemo').hidden = !CONFIG.demo;
+if (CONFIG.demo) { const d = document.createElement('div'); d.textContent = 'Demonstração · conteúdos de exemplo'; d.style.cssText = 'position:fixed;left:14px;bottom:14px;z-index:60;padding:7px 12px;border-radius:99px;background:rgba(35,39,26,.82);color:#fff;font:600 11px/1 Urbanist,sans-serif;letter-spacing:.04em;pointer-events:none'; document.body.appendChild(d); }
 $('#ftDest').innerHTML = TRIPS.slice(0, 5).map(t => `<li><a class="ul" href="#" data-open="${t.id}">${t.nome}</a></li>`).join('');
 const wa = $('#wa');
 const waMsg = () => detailId ? `Olá Kreate Tours! Tenho interesse na viagem "${byId[detailId].nome} — ${byId[detailId].local}". Podem ajudar-me?` : 'Olá Kreate Tours! Gostava de saber mais sobre as vossas viagens.';
@@ -1650,7 +1651,7 @@ function renderRevs() {
   revTr.innerHTML = all.map(r => `<article class="rc">${stars(r.r)}</div><q>${esc(r.x)}</q><footer><span class="av" style="--c:${r.c || '#5f6c37'}">${esc(initials(r.n))}</span><div><b>${esc(r.n)}</b><small>${byId[r.t] ? byId[r.t].nome + ' · ' + byId[r.t].local : 'Viagem à medida'}</small></div>${r.me ? '<em>A tua review</em>' : ''}</footer></article>`).join('');
   $('#revAvg').textContent = avg.toFixed(1).replace('.', ',');
   $('#revStars').innerHTML = stars(avg).replace(/^<div[^>]*>/, '');
-  $('#revCount').textContent = all.length + ' reviews de viajantes';
+  $('#revCount').textContent = all.length + (CONFIG.demo ? ' reviews de exemplo' : ' reviews de viajantes');
 }
 const revStep = () => { const c = $('.rc', revTr); return c ? c.getBoundingClientRect().width + 22 : 400; };
 $('#revPrev').addEventListener('click', () => revTr.scrollBy({ left: -revStep(), behavior: 'smooth' }));
