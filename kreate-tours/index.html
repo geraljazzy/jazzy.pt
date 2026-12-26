@@ -133,13 +133,13 @@ img{display:block;max-width:100%}
 
 /* rail: categorias e legenda do topo */
 .rail{position:absolute;inset:0;z-index:9;pointer-events:none;will-change:transform,opacity}
-.hcat{position:absolute;right:3.2vw;top:calc(74px + 3.2vh + 12.5vw);display:flex;flex-direction:column;align-items:flex-end;gap:15px;pointer-events:auto;opacity:0;transition:opacity 1.2s .5s}
+.hcat{position:absolute;right:3.4vw;top:calc(74px + 3.2vh + 9.2vw);display:flex;flex-direction:column;align-items:flex-end;gap:12px;pointer-events:auto;opacity:0;transition:opacity 1.2s .5s}
 .hero.go .hcat{opacity:1}
-.hcat button{display:flex;align-items:center;gap:12px;color:#fff;font-size:13.5px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;opacity:.62;text-shadow:0 1px 14px rgba(20,26,8,.7);transition:opacity .35s}
-.hcat button::before{content:"";height:1.5px;width:0;background:currentColor;transition:width .5s var(--out)}
-.hcat button:hover{opacity:1}
-.hcat button.on{opacity:1}
-.hcat button.on::before{width:44px}
+.hcat button{position:relative;width:clamp(50px,4.4vw,70px);aspect-ratio:3/4;border-radius:999px 999px 0 0;background:#c9c4a8 center/cover;opacity:.82;filter:saturate(.85);box-shadow:0 8px 22px rgba(20,26,8,.35);transition:width .7s var(--out),opacity .4s,filter .4s}
+.hcat button:hover{opacity:1;filter:none}
+.hcat button.on{width:clamp(78px,7.4vw,118px);opacity:1;filter:none}
+.hcat button span{position:absolute;right:calc(100% + 14px);bottom:8px;color:#fff;font-size:11.5px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;white-space:nowrap;text-shadow:0 1px 12px rgba(20,26,8,.7);opacity:0;transition:opacity .4s}
+.hcat button.on span{opacity:1}
 .cap{position:absolute;left:2.9vw;top:calc(74px + 3.2vh + 11.2vw);color:#fff;text-align:left;pointer-events:auto;padding-left:20px;border-left:1.5px solid rgba(255,255,255,.8)}
 .cap-tx{display:block;clip-path:inset(0 100% 0 0);transition:clip-path 0s}
 .cap.on .cap-tx{clip-path:inset(0 -2% 0 0);transition:clip-path .9s var(--ease)}
@@ -669,20 +669,21 @@ html.co-on .wa{opacity:0;pointer-events:none}
   .nav-div,.nav-tag{display:none}
   .logo{font-size:23px}
   .title,.title.t3{font-size:13.6vw;white-space:normal;max-width:66vw;left:5vw;top:calc(66px + 3vh);line-height:.94}
-  .hcat{left:5vw;right:auto;top:calc(66px + 3vh + 42.5vw);flex-direction:row;align-items:center;gap:16px}
-  .hcat button{font-size:11.5px;letter-spacing:.12em;gap:0;padding-bottom:6px;border-bottom:1.5px solid transparent}
-  .hcat button::before{display:none}
-  .hcat button.on{border-color:#fff}
-  .cap{left:5vw;top:calc(66px + 3vh + 42.5vw + 46px);padding-left:14px;max-width:86vw}
-  .cap b{font-size:32px}
-  .cap i{margin-top:11px;font-size:11px}
+  .hcat{left:5vw;right:auto;top:calc(66px + 3vh + 42.5vw);flex-direction:row;align-items:flex-end;gap:9px}
+  .hcat button{width:40px}
+  .hcat button.on{width:52px}
+  .hcat button span{display:none}
+  .cap{left:5vw;top:calc(66px + 3vh + 42.5vw + 84px);padding-left:14px;max-width:90vw}
+  .cap b{font-size:28px}
+  .cap span span{margin-top:5px;font-size:12.5px}
+  .cap i{display:none}
   .search{left:0;transform:none;width:100%;height:auto;display:grid;grid-template-columns:1fr 1fr;bottom:14vh;border-left:0;border-right:0}
   .fld{height:70px;padding:0 5vw;border-bottom:1px solid rgba(35,39,26,.12)}
   .fld:nth-of-type(even){border-right:0}
   .fld small{font-size:17px;margin-top:5px}
   .send{grid-column:1/-1;height:52px}
-  .hreq{left:0;transform:none;width:100%;top:calc(66px + 3vh + 42.5vw + 42px);bottom:auto;border-left:0;border-right:0;padding:20px 5vw 22px}
-  .hero-wrap.is-req{height:auto;min-height:calc(66px + 3vh + 42.5vw + 42px + 455px)}
+  .hreq{left:0;transform:none;width:100%;top:calc(66px + 3vh + 42.5vw + 82px);bottom:auto;border-left:0;border-right:0;padding:20px 5vw 22px}
+  .hero-wrap.is-req{height:auto;min-height:calc(66px + 3vh + 42.5vw + 82px + 455px)}
   .req-s{display:none}
   .req{gap:14px 18px}
   .req button{justify-self:stretch;text-align:center}
@@ -1007,7 +1008,7 @@ const img = s => !s ? '' : EMB[s] || 'img/' + s + '.webp';
 /* Filme do topo: 6 planos de 4 s; viagem mostrada na legenda em cada plano (ver film/montar.py) */
 const HERO_DEST = ['brasil', 'egito', 'tailandia', 'grecia', 'islandia', 'italia'];
 /* Estilos do topo: ao clicar, o topo mostra só as viagens desse estilo; sem viagens, abre o pedido à medida */
-const HCATS = [['destaques', 'Tudo'], ['praia', 'Praia'], ['cidade', 'Cidade'], ['aventura', 'Aventura'], ['neve', 'Neve']];
+const HCATS = [['destaques', 'Tudo', 'brasil-1'], ['praia', 'Praia', 'maldivas-1'], ['cidade', 'Cidade', 'nova-iorque-1'], ['aventura', 'Aventura', 'marrocos-1'], ['neve', 'Neve', 'islandia-2']];
 const CLOUD = 'cloud';
 const CTA_BG = 'hero2';
 
@@ -1303,7 +1304,7 @@ function setCat(k) {
   if (hList.length) { hSeg = hList.length > 2 ? 4 : 8; hNext(); } else { heroPlay(); if (!empty) syncHero(); }
   setVibe(k === 'destaques' ? 'todas' : k);
 }
-hcatEl.innerHTML = HCATS.map(([k, l]) => `<button type="button" role="tab" data-k="${k}" class="${k === hcat ? 'on' : ''}" aria-selected="${k === hcat}">${l}</button>`).join('');
+hcatEl.innerHTML = HCATS.map(([k, l, im]) => `<button type="button" role="tab" data-k="${k}" class="${k === hcat ? 'on' : ''}" aria-selected="${k === hcat}" aria-label="${l}" title="${l}" style="background-image:url('${img(im)}')"><span>${l}</span></button>`).join('');
 hcatEl.addEventListener('click', e => { const b = e.target.closest('button'); if (b) setCat(b.dataset.k); });
 function heroPlay() {
   const ok = !reduced && !document.hidden && !detail.classList.contains('on') && scrollY < hero.clientHeight;
