@@ -651,7 +651,9 @@ html.co-on .wa{opacity:0;pointer-events:none}
   .nav-div,.nav-tag{display:none}
   .logo{font-size:23px}
   .title,.title.t3{font-size:13.6vw;white-space:normal;max-width:66vw;left:5vw;top:calc(66px + 3vh);line-height:.94}
-  .cap,.conn{display:none}
+  .conn{display:none}
+  .cap{left:5vw;right:auto!important;top:calc(66px + 3vh + 43vw)!important;transform:none;max-width:60vw}
+  .cap h2{font-size:21px}.cap p{font-size:12.5px}
   .search{height:auto;display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:8px;bottom:16vh;border-radius:22px}
   .fld{height:60px;padding:0 12px}
   .fld span{font-size:17px}
@@ -791,7 +793,7 @@ html.co-on .wa{opacity:0;pointer-events:none}
       <div class="rail" id="rail">
         <div class="ring" id="ring1"></div><div class="ring" id="ring2"></div>
         <button class="thumb" data-s="2" aria-label="Natureza e aventura"></button>
-        <button class="thumb" data-s="1" aria-label="Cultura e história"></button>
+        <button class="thumb" data-s="1" aria-label="Cultura e cidades"></button>
         <button class="thumb" data-s="0" aria-label="Praia e romance"></button>
         <div class="conn" id="conn"></div>
         <div class="cap" id="cap"><div class="cap-bar"></div><div class="cap-tx"><h2 id="capH"></h2><p id="capP"></p></div></div>
@@ -967,13 +969,13 @@ const CONFIG = {
 const EMB = {};/*EMB*/
 const img = s => !s ? '' : EMB[s] || 'img/' + s + '.webp';
 
-/* Filme do hero: 6 destinos × 4 s, em 3 capítulos de 8 s (ver film/render.py) */
+/* Filme do hero: 6 destinos × 4 s, em 3 capítulos de 8 s (ver film/montar.py) */
 const HERO = [
   { th: 'thumb1', h: 'Praia & romance' },
-  { th: 'thumb2', h: 'Cultura & história' },
+  { th: 'thumb2', h: 'Cultura & cidades' },
   { th: 'thumb3', h: 'Natureza & aventura' }
 ];
-const HERO_DEST = ['maldivas', 'grecia', 'japao', 'egito', 'tanzania', 'islandia'];
+const HERO_DEST = ['maldivas', 'maldivas', 'japao', 'nova-iorque', 'marrocos', 'marrocos'];   // viagem mostrada na legenda em cada plano do filme
 const CLOUD = 'cloud';
 const CTA_BG = 'hero2';
 
@@ -1177,9 +1179,10 @@ const ring1 = $('#ring1'), ring2 = $('#ring2'), conn = $('#conn'), cap = $('#cap
 const slidesEl = $('#slides'), clBank = $('#clBank'), clTop = $('#clTop'), rail = $('#rail'), search = $('#search');
 let cur_s = 0, cur_d = -1, capT = null;
 
-vid.poster = img('hero-poster');
-vid.style.backgroundImage = `url("${img('hero-poster')}")`;
-vid.src = EMB['hero-video'] || 'img/hero.mp4';
+const heroM = matchMedia('(max-width: 700px) and (orientation: portrait)').matches && !EMB['hero-video'];   // corte vertical para telemóvel
+vid.poster = img(heroM ? 'hero-m-poster' : 'hero-poster');
+vid.style.backgroundImage = `url("${vid.poster}")`;
+vid.src = heroM ? 'img/hero-m.mp4' : EMB['hero-video'] || 'img/hero.mp4';
 thumbs.forEach(t => { t.style.backgroundImage = `url("${img(HERO[+t.dataset.s].th)}")`; });
 const cloudUrl = `url("${img(CLOUD)}")`;
 $$('#clBank i, #clTop i').forEach(i => i.style.backgroundImage = cloudUrl);
@@ -1188,7 +1191,7 @@ $('#ctaBg').style.backgroundImage = `url("${img(CTA_BG)}")`;
 function layoutRail() {
   const vw = hero.clientWidth, hh = hero.clientHeight, navH = innerWidth <= 640 ? 66 : 74;
   const A = clamp(.113 * vw, 96, 190), I = clamp(.054 * vw, 46, 92), g = Math.max(8, .009 * vw), cx = .855 * vw;
-  let y = navH + .085 * hh, ay = 0;
+  let y = navH + (innerWidth > 640 ? .17 : .085) * hh, ay = 0;
   thumbs.forEach(t => {
     const act = +t.dataset.s === cur_s, s = act ? A : I;
     t.style.width = t.style.height = s + 'px'; t.style.left = cx - s / 2 + 'px'; t.style.top = y + 'px';

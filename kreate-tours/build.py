@@ -4,7 +4,7 @@
 Uso:  python3 build.py
 O site "normal" é o index.html + pastas img/ e fonts/ (mais leve, ideal para alojar).
 O ficheiro único serve para enviar por mensagem ou abrir em qualquer lado sem internet.
-Leva o filme do topo embutido; os filmes de cada viagem ficam de fora (mostra as fotografias).
+Os filmes ficam de fora (pesam demasiado para um ficheiro único): mostra as fotografias.
 """
 import base64
 import json
@@ -23,7 +23,6 @@ def data_uri(path):
 
 # fotografias usadas pelo JavaScript
 emb = {p.stem: data_uri('img/' + p.name) for p in sorted((here / 'img').glob('*.webp'))}
-emb['hero-video'] = 'data:video/mp4;base64,' + base64.b64encode((here / 'img/hero.mp4').read_bytes()).decode()   # filme do hero
 assert '/*EMB*/' in html
 html = html.replace('const EMB = {};/*EMB*/', 'const EMB = ' + json.dumps(emb) + ';')
 
