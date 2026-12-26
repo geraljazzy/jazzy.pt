@@ -9,25 +9,37 @@
   body{background:#0d0906;color:#f3e9da;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif}
   .hero{position:relative;height:100svh;min-height:520px;overflow:hidden}
   .hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-  .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,9,6,.55) 0,rgba(13,9,6,0) 30%,rgba(13,9,6,0) 60%,rgba(13,9,6,.85) 100%)}
-  .top,.foot{position:absolute;left:0;right:0;z-index:1;padding:clamp(20px,4vw,48px)}
+  .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,9,6,.6) 0,rgba(13,9,6,.15) 45%,rgba(13,9,6,0) 70%)}
+  .top,.title{position:absolute;left:0;right:0;z-index:1;padding:clamp(20px,4vw,48px)}
   .top{top:0;display:flex;justify-content:space-between;align-items:baseline;font-size:13px;letter-spacing:.18em;text-transform:uppercase}
-  .foot{bottom:0}
-  h1{font-weight:500;font-size:clamp(40px,8vw,112px);line-height:.95;letter-spacing:-.02em}
+  .title{top:clamp(56px,9vh,110px);opacity:0;transform:translateY(10px);transition:opacity 1.1s ease,transform 1.1s ease}
+  .title.on{opacity:1;transform:none}
+  h1{font-weight:500;font-size:clamp(38px,6.4vw,92px);line-height:.95;letter-spacing:-.02em}
   p{margin-top:14px;max-width:34ch;font-size:clamp(15px,1.6vw,19px);line-height:1.45;color:#e0cfb8}
   .note{padding:28px clamp(20px,4vw,48px);font-size:14px;line-height:1.6;color:#a8977f;max-width:80ch}
-  @media (prefers-reduced-motion:reduce){.hero video{display:none}.hero{background:url(media/forno-poster.jpg) center/cover}}
+  @media (max-width:800px){.hero video{object-position:36% 50%}.hero::after{background:linear-gradient(180deg,rgba(13,9,6,.8) 0,rgba(13,9,6,.45) 32%,rgba(13,9,6,0) 60%)}}
 </style>
 </head>
 <body>
 <section class="hero">
-  <video src="media/forno.mp4" poster="media/forno-poster.jpg" autoplay muted loop playsinline></video>
+  <video id="v" poster="media/saida-poster.jpg" autoplay muted playsinline preload="auto">
+    <source src="media/saida-720.mp4" media="(max-width: 800px)" type="video/mp4">
+    <source src="media/saida.mp4" type="video/mp4">
+  </video>
   <div class="top"><span>Casa Borba</span><span>Azeitão</span></div>
-  <div class="foot">
+  <div class="title" id="t">
     <h1>Casa Borba<br>Pizzaria</h1>
     <p>Massa de fermentação natural lenta, feita à mão todos os dias.</p>
   </div>
 </section>
-<div class="note">Rascunho de trabalho. O vídeo é um plano real de forno a lenha (Mixkit, licença livre, 720p) usado só para mostrar o enquadramento e o ambiente — ainda não é o plano final da pizza a sair na pá de madeira. Tipografia, cores e textos são provisórios até termos o logótipo e as fotos da casa.</div>
+<div class="note">Rascunho de trabalho. Vídeo: filmagem real (Pexels, licença livre, 1080p, em câmara lenta), reproduz uma vez e fica parado na pizza à boca do forno. Tipografia, cores e textos são provisórios até termos o logótipo e as fotos da casa.</div>
+<script>
+  var v=document.getElementById('v'),t=document.getElementById('t');
+  function show(){t.classList.add('on')}
+  v.addEventListener('timeupdate',function(){if(v.currentTime>3.4)show()});
+  v.addEventListener('ended',show); v.addEventListener('error',show,true);
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches){v.removeAttribute('autoplay');v.pause();show()}
+  setTimeout(show,7000);
+</script>
 </body>
 </html>
