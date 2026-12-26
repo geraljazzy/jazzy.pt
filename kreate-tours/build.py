@@ -22,6 +22,7 @@ def data_uri(path):
 
 # fotografias usadas pelo JavaScript
 emb = {p.stem: data_uri('img/' + p.name) for p in sorted((here / 'img').glob('*.webp'))}
+emb['hero-video'] = 'data:video/mp4;base64,' + base64.b64encode((here / 'img/hero.mp4').read_bytes()).decode()   # filme do hero
 assert '/*EMB*/' in html
 html = html.replace('const EMB = {};/*EMB*/', 'const EMB = ' + json.dumps(emb) + ';')
 

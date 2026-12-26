@@ -612,6 +612,12 @@ html.co-on .wa{opacity:0;pointer-events:none}
 .bp-rt .i{color:var(--orange)}
 .menu nav a:hover{color:var(--orange)}
 
+/* hero film */
+.hv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#b9ab8c center/cover no-repeat;pointer-events:none}
+.slides .tint{background:linear-gradient(180deg,rgba(30,36,14,.6) 0%,rgba(30,36,14,.3) 28%,rgba(30,36,14,.12) 58%,rgba(30,36,14,.04) 100%)}
+.cap h2{text-shadow:0 2px 20px rgba(20,26,8,.55)}
+.cap p{text-shadow:0 1px 12px rgba(20,26,8,.6);transition:opacity .3s;opacity:.95;font-weight:500}
+
 /* ---------- responsive ---------- */
 @media (max-width:1180px){
   .map-b{grid-template-columns:minmax(0,1fr) 320px}
@@ -767,28 +773,18 @@ html.co-on .wa{opacity:0;pointer-events:none}
   <div class="hero-wrap">
     <section class="hero" id="hero" aria-label="Destaques">
       <div class="slides" id="slides">
-        <div class="slide on" data-pos="center 62%">
-          <div class="ph"></div><div class="tint"></div>
-          <h1 class="title"><span class="w"><span class="wi">Kreate</span></span> <span class="w"><span class="wi">a</span></span> <span class="w"><span class="wi">tua</span></span> <span class="w"><span class="wi">viagem</span></span></h1>
-        </div>
-        <div class="slide" data-pos="center 55%">
-          <div class="ph"></div><div class="tint"></div>
-          <p class="title" aria-hidden="true"><span class="w"><span class="wi">Feita</span></span> <span class="w"><span class="wi">à</span></span> <span class="w"><span class="wi">tua</span></span> <span class="w"><span class="wi">medida</span></span></p>
-        </div>
-        <div class="slide" data-pos="center 40%">
-          <div class="ph"></div><div class="tint"></div>
-          <p class="title t3" aria-hidden="true"><span class="w"><span class="wi">Explora</span></span><br><span class="w"><span class="wi">o</span></span> <span class="w"><span class="wi">mundo</span></span></p>
-        </div>
+        <video class="hv" id="heroVid" muted loop playsinline preload="auto" aria-hidden="true" tabindex="-1"></video>
+        <div class="tint"></div>
+        <h1 class="title"><span class="w"><span class="wi">Kreate</span></span> <span class="w"><span class="wi">a</span></span> <span class="w"><span class="wi">tua</span></span> <span class="w"><span class="wi">viagem</span></span></h1>
       </div>
-      <div class="mist" id="mist"></div>
       <div class="cl-top" id="clTop"><i></i></div>
       <div class="cl-bank" id="clBank"><i class="c1"></i><i class="c2"></i></div>
       <div class="fade"></div>
       <div class="rail" id="rail">
         <div class="ring" id="ring1"></div><div class="ring" id="ring2"></div>
-        <button class="thumb" data-s="2" aria-label="Explora o mundo"></button>
-        <button class="thumb" data-s="1" aria-label="Viagens à medida"></button>
-        <button class="thumb" data-s="0" aria-label="Destino em destaque"></button>
+        <button class="thumb" data-s="2" aria-label="Natureza e aventura"></button>
+        <button class="thumb" data-s="1" aria-label="Cultura e história"></button>
+        <button class="thumb" data-s="0" aria-label="Praia e romance"></button>
         <div class="conn" id="conn"></div>
         <div class="cap" id="cap"><div class="cap-bar"></div><div class="cap-tx"><h2 id="capH"></h2><p id="capP"></p></div></div>
       </div>
@@ -963,14 +959,13 @@ const CONFIG = {
 const EMB = {};/*EMB*/
 const img = s => !s ? '' : EMB[s] || 'img/' + s + '.webp';
 
+/* Filme do hero: 6 destinos × 4 s, em 3 capítulos de 8 s (ver film/render.py) */
 const HERO = [
-  { ph: 'hero1', th: 'thumb1',
-    h: 'Destino em destaque', p: 'Banguecoque ao pôr do sol: templos dourados, rooftops e o rio Chao Phraya aos teus pés.' },
-  { ph: 'hero2', th: 'thumb2',
-    h: 'Viagens à medida', p: 'Hotéis escolhidos a dedo, o teu ritmo e um roteiro que só existe para ti.' },
-  { ph: 'hero3', th: 'thumb3',
-    h: 'Mapa-mundo', p: 'Explora o mapa-mundo, toca num ponto e reserva online em minutos.' }
+  { th: 'thumb1', h: 'Praia & romance' },
+  { th: 'thumb2', h: 'Cultura & história' },
+  { th: 'thumb3', h: 'Natureza & aventura' }
 ];
+const HERO_DEST = ['maldivas', 'grecia', 'japao', 'egito', 'tanzania', 'islandia'];
 const CLOUD = 'cloud';
 const CTA_BG = 'hero2';
 
@@ -1158,19 +1153,18 @@ document.addEventListener('click', e => {
 /* =====================================================================
    hero
    ===================================================================== */
-const slides = $$('.slide'), phs = slides.map(s => $('.ph', s)), thumbs = $$('.thumb');
-const ring1 = $('#ring1'), ring2 = $('#ring2'), conn = $('#conn'), cap = $('#cap'), mist = $('#mist');
+const thumbs = $$('.thumb'), vid = $('#heroVid');
+const ring1 = $('#ring1'), ring2 = $('#ring2'), conn = $('#conn'), cap = $('#cap');
 const slidesEl = $('#slides'), clBank = $('#clBank'), clTop = $('#clTop'), rail = $('#rail'), search = $('#search');
-const heroW = () => innerWidth * Math.min(devicePixelRatio || 1, 2) > 1700 ? 2400 : innerWidth > 700 ? 1600 : 1100;
-let cur_s = 0, wipe = null, kb0 = performance.now(), autoT = null, mx = 0, my = 0, smx = 0, smy = 0, capT = null;
+let cur_s = 0, cur_d = -1, capT = null;
 
-slides.forEach((s, i) => { phs[i].style.backgroundPosition = s.dataset.pos; });
-phs[0].style.backgroundImage = `url("${img(HERO[0].ph, heroW())}")`;
-thumbs.forEach(t => { t.style.backgroundImage = `url("${img(HERO[+t.dataset.s].th, 400)}")`; });
-const cloudUrl = `url("${img(CLOUD, innerWidth > 700 ? 2400 : 1400)}")`;
+vid.poster = img('hero-poster');
+vid.style.backgroundImage = `url("${img('hero-poster')}")`;
+vid.src = EMB['hero-video'] || 'img/hero.mp4';
+thumbs.forEach(t => { t.style.backgroundImage = `url("${img(HERO[+t.dataset.s].th)}")`; });
+const cloudUrl = `url("${img(CLOUD)}")`;
 $$('#clBank i, #clTop i').forEach(i => i.style.backgroundImage = cloudUrl);
-$('#ctaBg').style.backgroundImage = `url("${img(CTA_BG, 1600)}")`;
-const loadRest = () => [1, 2].forEach(i => { const u = img(HERO[i].ph, heroW()); const im = new Image(); im.onload = () => { phs[i].style.backgroundImage = `url("${u}")`; slides[i].dataset.ready = 1; }; im.src = u; });
+$('#ctaBg').style.backgroundImage = `url("${img(CTA_BG)}")`;
 
 function layoutRail() {
   const vw = hero.clientWidth, hh = hero.clientHeight, navH = innerWidth <= 640 ? 66 : 74;
@@ -1188,60 +1182,46 @@ function layoutRail() {
   conn.style.width = cw + 'px'; conn.style.left = cl + 'px'; conn.style.top = ay - 1.5 + 'px';
   cap.style.right = vw - cl + 16 + 'px'; cap.style.top = ay + 'px';
 }
+function setDest(d) {
+  cur_d = d;
+  const t = byId[HERO_DEST[d]];
+  $('#capP').textContent = `${t.nome} · ${t.dias} dias desde ${eur(t.preco)}`;
+}
 function showCap() {
-  $('#capH').textContent = HERO[cur_s].h; $('#capP').textContent = HERO[cur_s].p;
+  $('#capH').textContent = HERO[cur_s].h;
+  if (cur_d < 0) setDest(cur_s * 2);
   conn.classList.add('on'); cap.classList.add('on');
 }
-function wipeTo(n) {
-  if (n === cur_s || wipe) return;
-  clearTimeout(autoT);
-  const inc = slides[n], out = slides[cur_s];
-  inc.classList.add('inc');
-  wipe = { inc, out, ip: phs[n], op: phs[cur_s], t0: performance.now() };
-  cur_s = n; layoutRail();
-  conn.classList.remove('on'); cap.classList.remove('on');
-  clearTimeout(capT); capT = setTimeout(showCap, 650);
-}
-const paused = () => document.hidden || detail.classList.contains('on') || co.classList.contains('on') || menu.classList.contains('on') || scrollY > innerHeight * .7 || $('.pop.on') || reduced;
-function schedule() { clearTimeout(autoT); autoT = setTimeout(function f() { if (paused() || !slides[(cur_s + 1) % 3].dataset.ready) { autoT = setTimeout(f, 1500); return; } wipeTo((cur_s + 1) % 3); }, 5200); }
-
-function tick(now) {
-  requestAnimationFrame(tick);
-  if (scrollY > hero.clientHeight || detail.classList.contains('on')) return;
-  if (wipe) {
-    const t = clamp((now - wipe.t0) / 1250, 0, 1), p = eio(t), a = p * 135 - 35, b = p * 135;
-    const m = `linear-gradient(to left,#000 ${a}%,rgba(0,0,0,.6) ${(a + b) / 2}%,transparent ${b}%)`;
-    wipe.inc.style.webkitMaskImage = m; wipe.inc.style.maskImage = m;
-    wipe.ip.style.transform = `translate3d(${2 * (1 - p)}%,0,0) scale(${1.12 - .08 * p})`;
-    wipe.op.style.transform = `translate3d(${-2 * p}%,0,0) scale(${1.04 + .05 * p})`;
-    mist.style.transform = `translate3d(${(100 - (a + b) / 2) - 17}vw,0,0)`;
-    mist.style.opacity = Math.sin(Math.PI * t) * .95;
-    if (t >= 1) {
-      wipe.out.classList.remove('on'); wipe.inc.classList.remove('inc'); wipe.inc.classList.add('on');
-      wipe.inc.style.webkitMaskImage = wipe.inc.style.maskImage = '';
-      wipe.op.style.transform = ''; mist.style.opacity = 0;
-      wipe = null; kb0 = now; schedule();
-    }
-  } else if (!reduced) {
-    smx += (mx - smx) * .06; smy += (my - smy) * .06;
-    const s = 1.04 + Math.min((now - kb0) / 1000, 12) * .0035;
-    phs[cur_s].style.transform = `translate3d(${-smx * .6}%,${-smy * .5}%,0) scale(${s})`;
+/* legenda e miniaturas seguem o tempo do filme */
+function syncHero() {
+  const d = Math.floor(((vid.currentTime + .5) % 24) / 4) % 6, c = d >> 1;
+  if (c !== cur_s) {
+    cur_s = c; layoutRail();
+    conn.classList.remove('on'); cap.classList.remove('on');
+    clearTimeout(capT); capT = setTimeout(() => { setDest(d); showCap(); }, 650);
+  } else if (d !== cur_d && cap.classList.contains('on')) {
+    const p = $('#capP'); cur_d = d; p.style.opacity = 0;
+    setTimeout(() => { setDest(d); p.style.opacity = ''; }, 300);
   }
 }
-hero.addEventListener('pointermove', e => { mx = (e.clientX / innerWidth - .5) * 2; my = (e.clientY / innerHeight - .5) * 2; }, { passive: true });
-thumbs.forEach(t => t.addEventListener('click', () => { const n = +t.dataset.s; if (!phs[n].style.backgroundImage) phs[n].style.backgroundImage = `url("${img(HERO[n].ph, heroW())}")`; wipeTo(n); }));
-slides[0].dataset.ready = 1;
+vid.addEventListener('timeupdate', syncHero);
+vid.addEventListener('seeked', syncHero);
+thumbs.forEach(t => t.addEventListener('click', () => { vid.currentTime = +t.dataset.s * 8 + .02; heroPlay(); }));
+function heroPlay() {
+  const ok = !reduced && !document.hidden && !detail.classList.contains('on') && scrollY < hero.clientHeight;
+  if (ok) { if (vid.paused) { const p = vid.play(); if (p) p.catch(() => {}); } } else if (!vid.paused) vid.pause();
+}
+document.addEventListener('visibilitychange', heroPlay);
 
 /* intro */
-$$('.slide:first-child .wi').forEach((w, i) => w.style.transitionDelay = i * 90 + 'ms');
+$$('.title .wi').forEach((w, i) => w.style.transitionDelay = i * 90 + 'ms');
 thumbs.forEach((t, i) => t.style.transitionDelay = .35 + i * .14 + 's');
 layoutRail();
 setTimeout(() => { hero.classList.add('go'); search.classList.add('go'); wa.classList.add('go'); }, 250);
 setTimeout(showCap, 900);
 setTimeout(() => { thumbs.forEach(t => t.style.transitionDelay = ''); }, 2200);
 setTimeout(() => { wa.classList.add('tip'); setTimeout(() => wa.classList.remove('tip'), 4200); }, 6500);
-(document.readyState === 'complete' ? Promise.resolve() : new Promise(r => addEventListener('load', r))).then(() => { loadRest(); schedule(); });
-requestAnimationFrame(tick);
+heroPlay();
 addEventListener('resize', layoutRail);
 
 /* scroll choreography */
@@ -1249,7 +1229,7 @@ let sT = false;
 function onScroll() {
   sT = false;
   const sy = scrollY, vh = innerHeight;
-  navState();
+  navState(); heroPlay();
   if (sy <= hero.clientHeight + 50) {
     slidesEl.style.transform = `translate3d(0,${.42 * sy}px,0)`;
     clBank.style.transform = `translate3d(0,${-.38 * sy}px,0) scale(${1 + .35 * sy / vh})`;
@@ -1453,7 +1433,7 @@ function openDetail(id, fromEl, fromPop) {
   dIn.innerHTML = detailHTML(t); delete dIn.dataset.main;
   detail.scrollTop = 0;
   detail.classList.add('on'); detail.setAttribute('aria-hidden', 'false');
-  setPop(null); relock(); navState(); syncPax();
+  setPop(null); relock(); navState(); heroPlay(); syncPax();
   $$('#simGrid .card').forEach(c => cardIO.observe(c));
   if (!fromPop) { if (wasOpen && history.state && history.state.d) history.replaceState({ d: id }, ''); else history.pushState({ d: id }, ''); }
   const main = $('#dMain');
@@ -1476,7 +1456,7 @@ function closeDetail(fromPop) {
   if (!detail.classList.contains('on')) return;
   cancelAnimationFrame(flyRaf); fly.style.display = 'none';
   detail.classList.remove('on'); detail.setAttribute('aria-hidden', 'true');
-  detailId = null; relock(); navState(); kb0 = performance.now();
+  detailId = null; relock(); navState(); heroPlay();
   if (!fromPop && history.state && history.state.d) { backing = true; history.back(); }
 }
 addEventListener('popstate', e => { if (backing) { backing = false; return; } if (co.classList.contains('on')) closeCo(); if (e.state && e.state.d) openDetail(e.state.d, null, true); else closeDetail(true); });
