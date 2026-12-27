@@ -1,8 +1,13 @@
 /* Rodapé */
+/* 8.1 Bloco */
 footer{background:var(--bg);padding:34px var(--gut) 0;overflow:hidden}
+
+/* 8.2 Linha de cima (direitos + redes) */
 .foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:14px}
 .foot a{text-decoration:none;font-weight:500}
 .foot a:hover{color:var(--red)}
 .foot div{display:flex;gap:28px}
 .foot small{font-size:13px;color:var(--muted)}
+
+/* 8.3 Nome grande */
 .bigmark{font-family:var(--serif);font-style:italic;font-weight:600;font-size:36vw;line-height:.9;letter-spacing:-.05em;text-align:center;white-space:nowrap;color:var(--ink);margin:.04em 0 0;user-select:none}

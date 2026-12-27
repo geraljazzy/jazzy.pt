@@ -1,0 +1,6 @@
+/* 0.3 Tipografia partilhada: títulos de secção, etiquetas, letra manuscrita */
+h2{font-family:var(--serif);font-weight:600;font-size:clamp(40px,6.2vw,100px);line-height:.95;letter-spacing:-.035em}
+h2 em{font-style:italic}
+.label{font-size:12px;font-weight:600;letter-spacing:.18em;text-transform:uppercase}
+.hand{font-family:var(--hand);font-weight:600;line-height:1;color:var(--red)}
+.note-a path,.squig path{fill:none;stroke:var(--red);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}

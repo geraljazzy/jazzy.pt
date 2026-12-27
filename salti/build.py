@@ -3,7 +3,7 @@ Correr com:  python3 build.py   (dentro da pasta salti, depois de mexer em qualq
 import os, re
 
 SRC = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'src')
-ORDEM_CSS = ['base', '01-nav', '02-hero', '03-faixa', '04-manifesto', '05-galeria', '06-promessas', '07-lista', '08-rodape', '99-sem-animacoes']
+ORDEM_CSS = ['base/1-cores-e-medidas', 'base/2-fundacao', 'base/3-tipografia', 'base/4-botoes-e-links', 'base/5-animacoes', '01-nav', '02-hero', '03-faixa', '04-manifesto', '05-galeria', '06-promessas', '07-lista', '08-rodape', '99-sem-animacoes']
 
 def ler(nome):
     return open(os.path.join(SRC, nome), encoding='utf-8').read()

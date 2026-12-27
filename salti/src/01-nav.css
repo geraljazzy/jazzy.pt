@@ -1,9 +1,16 @@
 /* Menu do topo */
+/* 1.1 Barra */
 .nav{position:absolute;inset:0 0 auto 0;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:22px var(--gut)}
+
+/* 1.2 Nome da marca */
 .nav .brand{font-family:var(--serif);font-style:italic;font-weight:600;font-size:30px;letter-spacing:-.02em;text-decoration:none;line-height:1}
+
+/* 1.3 Links */
 .nav ul{display:flex;gap:34px;list-style:none}
 .nav ul a{font-size:14px;font-weight:600;text-decoration:none}
 .nav ul a:hover{color:var(--red)}
+
+/* 1.4 Botão do menu */
 .nav .btn{min-height:42px;padding:0 20px;font-size:14px}
 
 @media (max-width:900px){ /* telemóvel */

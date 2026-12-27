@@ -1,14 +1,27 @@
 /* Lista de lançamento (email) */
+/* 7.1 Bloco vermelho e grelha */
 .join{position:relative;background:var(--red);color:#fff;padding:clamp(80px,11vw,170px) var(--gut);overflow:hidden}
 .join-in{max-width:1380px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(30px,6vw,100px);align-items:end}
+
+/* 7.2 Título */
 .join h2 em{color:var(--ink)}
+
+/* 7.3 Nota manuscrita */
 .join .hand{color:var(--ink);font-size:34px;display:block;margin-bottom:18px;transform:rotate(-2deg);transform-origin:left}
+
+/* 7.4 Texto */
 .join p{max-width:26em;margin-bottom:26px;color:#fff}
+
+/* 7.5 Campo de email */
 form{display:flex;background:#fff;border-radius:4px;border:1px solid var(--ink);padding:5px 5px 5px 22px}
 form input{flex:1;min-width:0;border:0;outline:0;background:none;font:500 17px var(--sans);color:var(--ink)}
 form input::placeholder{color:#8a8175}
 form:focus-within{outline:2px solid var(--ink);outline-offset:3px}
+
+/* 7.6 Botão */
 .join .btn:hover{background:#000}
+
+/* 7.7 Mensagem de resposta */
 .msg{min-height:1.6em;margin-top:14px;font-size:14px;color:#fff}
 
 @media (max-width:900px){ /* telemóvel */

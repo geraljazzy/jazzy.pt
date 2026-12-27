@@ -1,0 +1,17 @@
+/* 0.1 Cores, tipos de letra e medidas */
+html,body{background:#f5efe4}
+:root{
+  /* cores */
+  --bg:#f5efe4;      /* fundo, cor de sal */
+  --ink:#1d1a16;     /* texto e blocos escuros */
+  --muted:#6f675b;   /* texto secundário */
+  --line:#d9cfbd;    /* linhas finas */
+  --red:#e5432b;     /* cor de destaque */
+  /* tipos de letra */
+  --serif:"Bodoni Moda",Didot,"Times New Roman",serif;
+  --sans:"Hanken Grotesk",system-ui,sans-serif;
+  --hand:"Caveat","Segoe Script",cursive;
+  /* medidas e movimento */
+  --gut:clamp(20px,4.2vw,60px);     /* margem lateral da página */
+  --out:cubic-bezier(.22,1,.36,1);  /* curva das animações */
+}
