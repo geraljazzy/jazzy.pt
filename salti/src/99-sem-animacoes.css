@@ -1,0 +1,7 @@
+/* Para quem pediu ao telemóvel/computador menos movimento. Fica sempre no fim. */
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .in-a,.pic-main.in-a,.pic-main.in-a img,.pic-tape.in-a{animation:none}
+  .rv{opacity:1;transform:none;transition:none}
+  .draw path{stroke-dashoffset:0;transition:none}
+}

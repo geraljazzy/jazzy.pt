@@ -1,0 +1,10 @@
+/* Faixa de texto a passar */
+.ticker{border-block:1px solid var(--ink);overflow:hidden;padding:20px 0 26px;background:var(--bg);position:relative;z-index:8}
+.ticker div{display:flex;width:max-content;animation:tick 46s linear infinite}
+.ticker span{font-family:var(--serif);font-style:italic;font-size:clamp(44px,6.4vw,96px);line-height:1;letter-spacing:-.03em;white-space:nowrap}
+.ticker i{font-family:var(--sans);font-style:normal;font-weight:400;color:var(--red);padding:0 .34em}
+@keyframes tick{to{transform:translateX(-50%)}}
+
+@media (prefers-reduced-motion:reduce){ /* sem animações */
+  .ticker div{animation:none}
+}

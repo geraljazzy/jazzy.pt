@@ -1,0 +1,14 @@
+/* As três promessas */
+.prom{background:var(--ink);color:var(--bg);padding:clamp(80px,10vw,150px) var(--gut)}
+.prom-in{max-width:1380px;margin:0 auto}
+.prom h2 em{color:#f29a86}
+.rows{margin-top:clamp(40px,6vw,90px)}
+.row{display:grid;grid-template-columns:minmax(0,.5fr) minmax(0,1fr) minmax(0,1.1fr);gap:clamp(16px,3vw,50px);align-items:baseline;padding:34px 0;border-top:1px solid rgba(245,239,228,.25)}
+.row:last-child{border-bottom:1px solid rgba(245,239,228,.25)}
+.row .n{font-family:var(--serif);font-style:italic;font-size:clamp(40px,5vw,76px);line-height:.8;color:#f29a86}
+.row h3{font-family:var(--serif);font-weight:600;font-size:clamp(26px,2.8vw,42px);line-height:1.05;letter-spacing:-.02em}
+.row p{color:#bdb4a5;max-width:30em}
+
+@media (max-width:900px){ /* telemóvel */
+  .row{grid-template-columns:1fr;gap:10px;padding:28px 0}
+}

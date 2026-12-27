@@ -1,0 +1,15 @@
+/* Manifesto */
+.mani{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1fr);gap:clamp(30px,6vw,110px);padding:clamp(80px,11vw,170px) var(--gut);max-width:1500px;margin:0 auto;align-items:start}
+.mani figure{position:sticky;top:40px;aspect-ratio:4/5;border-radius:2px;overflow:hidden;background:#cfcfcf}
+.mani .label{color:var(--muted);margin-bottom:30px}
+.mani p{font-family:var(--serif);font-size:clamp(26px,3vw,46px);line-height:1.14;letter-spacing:-.02em;margin-bottom:.8em}
+.mani p em{font-style:italic}
+.mani p.small{font-family:var(--sans);font-size:18px;line-height:1.6;letter-spacing:0;color:var(--muted);max-width:30em;margin-top:1.6em}
+.squig{position:relative;white-space:nowrap}
+.squig svg{position:absolute;left:-2%;bottom:-.2em;width:104%;height:.36em;overflow:visible}
+.sign{font-size:44px;margin-top:10px;transform:rotate(-3deg);display:inline-block}
+
+@media (max-width:900px){ /* telemóvel */
+  .mani{grid-template-columns:1fr}
+  .mani figure{position:relative;top:0;aspect-ratio:4/3}
+}
